@@ -1,5 +1,9 @@
 # Compiled class file
 *.class
+bin/
+node_modules/
+dist/
+.DS_Store
 
 # Log file
 *.log
