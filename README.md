@@ -6,10 +6,10 @@ Aplikasi ini dirancang untuk membantu pengelolaan data kos secara terstruktur, m
 
 ## Anggota Kelompok
 
-1. **Sultan Ahmad Ghoiru Cokro** - [NIM]
-2. **[Nama Anggota 2]** - [NIM]
-3. **[Nama Anggota 3]** - [NIM]
-4. **[Nama Anggota 4]** - [NIM]
+1. **Sultan Ahmad Ghoiru Cokro**
+2. **[Nama Anggota 2]**
+3. **[Nama Anggota 3]**
+4. **[Nama Anggota 4]**
 
 ## Struktur Proyek
 

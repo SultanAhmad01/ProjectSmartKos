@@ -1,0 +1,126 @@
+package app_SmartKos.layanan;
+
+import java.util.ArrayList;
+import app_SmartKos.user.*;
+import app_SmartKos.kamar.*;
+import app_SmartKos.pembayaran.*;
+import app_SmartKos.kontrak.*;
+
+public class KosService {
+    private ArrayList<User> listUser;
+    private ArrayList<Kamar> listKamar;
+    private ArrayList<KontrakSewa> listKontrak;
+    private ArrayList<Tagihan> listTagihan;
+    private ArrayList<Keluhan> listKeluhan;
+
+    public KosService() {
+        this.listUser = new ArrayList<>();
+        this.listKamar = new ArrayList<>();
+        this.listKontrak = new ArrayList<>();
+        this.listTagihan = new ArrayList<>();
+        this.listKeluhan = new ArrayList<>();
+    }
+
+    public void tambahUser(User user) {
+        if (user != null) {
+            listUser.add(user);
+        }
+    }
+
+    public User autentikasi(String username, String password) {
+        for (User user : listUser) {
+            if (user.login(username, password)) {
+                return user;
+            }
+        }
+        return null;
+    }
+
+    public void tambahKamar(Kamar kamar) {
+        if (kamar != null) {
+            listKamar.add(kamar);
+        }
+    }
+
+    public ArrayList<Kamar> cariKamarKosong() {
+        ArrayList<Kamar> kamarTersedia = new ArrayList<>();
+        for (Kamar kamar : listKamar) {
+            if (!kamar.isStatusTerisi()) {
+                kamarTersedia.add(kamar);
+            }
+        }
+        return kamarTersedia;
+    }
+
+    public Kamar cariKamarByNomor(String nomorKamar) {
+        for (Kamar kamar : listKamar) {
+            if (kamar.getNomorKamar().equalsIgnoreCase(nomorKamar)) {
+                return kamar;
+            }
+        }
+        return null;
+    }
+
+    public KontrakSewa buatKontrakBaru(String idKontrak, PenghuniKos penghuni, Kamar kamar, String tanggalMulai,
+            int durasiBulan) {
+        if (penghuni == null || kamar == null || kamar.isStatusTerisi()) {
+            return null;
+        }
+        KontrakSewa kontrakBaru = new KontrakSewa(idKontrak, penghuni, kamar, tanggalMulai, durasiBulan, true);
+        kamar.setStatusTerisi(true);
+        listKontrak.add(kontrakBaru);
+        return kontrakBaru;
+    }
+
+    public void tambahTagihan(Tagihan tagihan) {
+        if (tagihan != null) {
+            listTagihan.add(tagihan);
+        }
+    }
+
+    public void tambahKeluhan(Keluhan keluhan) {
+        if (keluhan != null) {
+            listKeluhan.add(keluhan);
+        }
+    }
+
+    public ArrayList<User> getListUser() {
+        return listUser;
+    }
+
+    public void setListUser(ArrayList<User> listUser) {
+        this.listUser = listUser;
+    }
+
+    public ArrayList<Kamar> getListKamar() {
+        return listKamar;
+    }
+
+    public void setListKamar(ArrayList<Kamar> listKamar) {
+        this.listKamar = listKamar;
+    }
+
+    public ArrayList<KontrakSewa> getListKontrak() {
+        return listKontrak;
+    }
+
+    public void setListKontrak(ArrayList<KontrakSewa> listKontrak) {
+        this.listKontrak = listKontrak;
+    }
+
+    public ArrayList<Tagihan> getListTagihan() {
+        return listTagihan;
+    }
+
+    public void setListTagihan(ArrayList<Tagihan> listTagihan) {
+        this.listTagihan = listTagihan;
+    }
+
+    public ArrayList<Keluhan> getListKeluhan() {
+        return listKeluhan;
+    }
+
+    public void setListKeluhan(ArrayList<Keluhan> listKeluhan) {
+        this.listKeluhan = listKeluhan;
+    }
+}
