@@ -44,13 +44,13 @@ function createInvoiceCanvas(invoice) {
   canvas.height = 1480;
 
   const ctx = canvas.getContext("2d");
-  const blue = "#0A2463";
-  const blueBell = "#3E92CC";
-  const white = "#FFFAFF";
-  const lightCyan = "#E0FBFC";
-  const dusk = "#3D5A80";
-  const border = "#98C1D9";
-  const green = "#15803D";
+  const blue = "#17354F";
+  const blueBell = "#326686";
+  const white = "#F8FAF9";
+  const lightCyan = "#E8F1F4";
+  const dusk = "#657986";
+  const border = "#DFE8EA";
+  const green = "#2F7A5A";
 
   ctx.fillStyle = white;
   ctx.fillRect(0, 0, canvas.width, canvas.height);

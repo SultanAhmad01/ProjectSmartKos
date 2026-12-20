@@ -16,17 +16,21 @@ import com.smartkos.entity.Kamar;
 import com.smartkos.entity.KamarReguler;
 import com.smartkos.entity.KamarVIP;
 import com.smartkos.service.KosService;
+import com.smartkos.entity.PropertiKos;
+import com.smartkos.repository.PropertiKosRepository;
 
 @RestController
 @RequestMapping("/api/kamar")
 public class KamarController {
     private final KosService kosService;
+    private final PropertiKosRepository propertiRepository;
 
-    public KamarController(KosService kosService) {
+    public KamarController(KosService kosService, PropertiKosRepository propertiRepository) {
         this.kosService = kosService;
+        this.propertiRepository = propertiRepository;
     }
 
-    public record CreateKamarRequest(String tipe, String nomorKamar, Integer kapasitas) {}
+    public record CreateKamarRequest(String tipe, String nomorKamar, Integer kapasitas, String idProperti) {}
     public record CreateFasilitasRequest(String kodeFasilitas, String namaBarang, String kondisi, Integer jumlah) {}
 
     @GetMapping
@@ -36,11 +40,24 @@ public class KamarController {
         return filterKamar(kosService.getListKamar(), tipe, vipKapasitas);
     }
 
+
+    @GetMapping("/public")
+    public List<Kamar> getKamarPublic() {
+        return kosService.getListKamar().stream()
+                .filter(kamar -> kamar.getProperti() != null
+                        && "AKTIF".equalsIgnoreCase(kamar.getProperti().getStatus()))
+                .toList();
+    }
+
     @GetMapping("/kosong")
     public List<Kamar> getKamarKosong(
             @RequestParam(required = false) String tipe,
             @RequestParam(required = false) String vipKapasitas) {
-        return filterKamar(kosService.cariKamarKosong(), tipe, vipKapasitas);
+        List<Kamar> publishedAvailableRooms = kosService.cariKamarKosong().stream()
+                .filter(kamar -> kamar.getProperti() != null
+                        && "AKTIF".equalsIgnoreCase(kamar.getProperti().getStatus()))
+                .toList();
+        return filterKamar(publishedAvailableRooms, tipe, vipKapasitas);
     }
 
     private List<Kamar> filterKamar(List<Kamar> source, String tipe, String vipKapasitas) {
@@ -90,6 +107,11 @@ public class KamarController {
         Kamar kamar = vip
                 ? new KamarVIP(request.nomorKamar().trim(), kapasitas)
                 : new KamarReguler(request.nomorKamar().trim(), false);
+        if (request.idProperti() != null && !request.idProperti().isBlank()) {
+            PropertiKos property = propertiRepository.findById(request.idProperti()).orElse(null);
+            if (property == null) return ResponseEntity.badRequest().body(Map.of("error", "Properti tidak ditemukan."));
+            kamar.setProperti(property);
+        }
 
         return ResponseEntity.status(HttpStatus.CREATED).body(kosService.tambahKamar(kamar));
     }

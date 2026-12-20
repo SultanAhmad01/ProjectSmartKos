@@ -1,78 +1,34 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 :root {
-  /* === Core Brand Palette === */
-  --imperial-blue: #0a2463ff;
-  --blue-bell: #3e92ccff;
-  --ghost-white: #fffaffff;
-  --magenta-bloom: #d8315bff;
-  --dusk-blue: #3d5a80ff;
-  --powder-blue: #98c1d9ff;
-  --light-cyan: #e0fbfcff;
-  --burnt-peach: #ee6c4dff;
-
-  /* === Surface & Text Tokens === */
-  --bg: #f1f7fa;
-  --surface: var(--ghost-white);
-  --surface-tint: var(--light-cyan);
-  --primary: var(--blue-bell);
-  --primary-dark: var(--imperial-blue);
-  --vip: var(--magenta-bloom);
-  --vip-bg: #fde8ee;
-  --vip-border: #f3a6ba;
-  --text: var(--imperial-blue);
-  --muted: var(--dusk-blue);
-  --border: var(--powder-blue);
-
-  /* === Semantic Status Palette (Scannability) === */
-  /* Hijau: Aman / Tersedia / Lunas */
-  --status-green: #15803d;
-  --status-green-hover: #166534;
-  --status-green-bg: #dcfce7;
-  --status-green-border: #86efac;
-
-  /* Kuning/Amber: Peringatan Dini / Menunggu */
-  --status-amber: #b45309;
-  --status-amber-bg: #fef3c7;
-  --status-amber-border: #fcd34d;
-
-  /* Merah: Mendesak / Terlambat / Keterlambatan */
-  --status-red: #b91c1c;
-  --status-red-hover: #991b1b;
-  --status-red-bg: #fee2e2;
-  --status-red-border: #fca5a5;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html,
-body,
-#root {
-  margin: 0;
-  padding: 0;
-  min-height: 100vh;
-}
-
-body {
-  background: linear-gradient(
-    180deg,
-    rgba(224, 251, 252, 0.55) 0%,
-    var(--bg) 280px
-  );
-  color: var(--text);
-  font-family:
-    Inter,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-  line-height: 1.5;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #17354F;
+  background: #F8FAF9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  --navy: #17354F;
+  --blue: #326686;
+  --sky: #E8F1F4;
+  --off: #F8FAF9;
+  --warm: #F4F1EA;
+  --border: #DFE8EA;
+  --ink: #17354F;
+  --muted: #657986;
+  --green: #2F7A5A;
+  --green-bg: #E0F0E8;
+  --amber: #946B2F;
+  --amber-bg: #F7EEDC;
+  --red: #A94B4B;
+  --red-bg: #F8E6E4;
+  --shadow: 0 12px 36px rgba(23, 53, 79, .06);
 }
-
-label {
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--dusk-blue);
-}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--off); color: var(--ink); line-height: 1.55; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: .55; cursor: not-allowed; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+#root { min-height: 100vh; }
+::selection { background: #DDEBF0; color: var(--navy); }

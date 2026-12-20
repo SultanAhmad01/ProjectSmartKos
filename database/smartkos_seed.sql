@@ -19,6 +19,11 @@ INSERT IGNORE INTO pemilik_kos
 VALUES
 ('USR-S-001', 'Kos Melati Indah', 'Jl. Veteran No. 45, Gresik', 'BRI - 002101009876501');
 
+INSERT IGNORE INTO properti_kos
+(id_properti, id_pemilik, nama_properti, alamat_lengkap, kabupaten, jumlah_kamar_rencana, deskripsi, status, image_url, dibuat_pada)
+VALUES
+('PRP-MELATI-001', 'USR-S-001', 'Kos Melati Indah', 'Jl. Veteran No. 45, Gresik', 'Gresik, Jawa Timur', 6, 'Hunian kos dengan pilihan kamar Reguler dan VIP, fasilitas dasar lengkap, dan akses mudah ke area pusat Gresik.', 'AKTIF', '/images/kos-melati-indah.webp', NOW());
+
 INSERT IGNORE INTO penghuni_kos
 (id_user, nik, pekerjaan, kontak_darurat)
 VALUES
@@ -27,14 +32,19 @@ VALUES
 ('USR-003', '3525031506060003', 'Mahasiswa', '081355667788 (Ibu Rina)');
 
 INSERT IGNORE INTO kamar
-(nomor_kamar, kapasitas, harga_dasar, status_terisi, tipe_kamar)
+(nomor_kamar, kapasitas, harga_dasar, status_terisi, tipe_kamar, id_properti)
 VALUES
-('A-01', 1, 1100000, 1, 'REGULER'),
-('A-02', 1, 1100000, 1, 'REGULER'),
-('B-01', 2, 1100000, 0, 'VIP'),
-('B-02', 2, 1100000, 1, 'VIP'),
-('B-03', 1, 1100000, 0, 'VIP'),
-('B-04', 3, 1100000, 0, 'VIP');
+('A-01', 1, 1100000, 1, 'REGULER', 'PRP-MELATI-001'),
+('A-02', 1, 1100000, 1, 'REGULER', 'PRP-MELATI-001'),
+('B-01', 2, 1100000, 0, 'VIP', 'PRP-MELATI-001'),
+('B-02', 2, 1100000, 1, 'VIP', 'PRP-MELATI-001'),
+('B-03', 1, 1100000, 0, 'VIP', 'PRP-MELATI-001'),
+('B-04', 3, 1100000, 0, 'VIP', 'PRP-MELATI-001');
+
+-- Backfill properti untuk kamar yang mungkin sudah pernah di-seed sebelum relasi properti ditambahkan.
+UPDATE kamar SET id_properti = 'PRP-MELATI-001'
+WHERE nomor_kamar IN ('A-01', 'A-02', 'B-01', 'B-02', 'B-03', 'B-04')
+  AND (id_properti IS NULL OR id_properti = '');
 
 INSERT IGNORE INTO kamar_reguler
 (nomor_kamar, biaya_kebersihan, biaya_air, biaya_wifi_reguler)
@@ -99,5 +109,13 @@ INSERT IGNORE INTO transaksi_pembayaran
 VALUES
 ('TRX-SEED-001', 'TGH-001', '2026-11-01', 'Transfer', 0, 1200000),
 ('TRX-SEED-002', 'TGH-003', '2026-11-15', 'Transfer', 0, 1200000);
+
+-- Data contoh pengeluaran untuk demo laporan keuangan.
+INSERT IGNORE INTO pengeluaran
+(id_pengeluaran, id_properti, tanggal, kategori, keterangan, nominal)
+VALUES
+('OUT-SEED-001', 'PRP-MELATI-001', '2026-12-03', 'Perawatan', 'Perbaikan keran kamar mandi', 300000),
+('OUT-SEED-002', 'PRP-MELATI-001', '2026-12-05', 'Utilitas', 'Tagihan listrik dan air', 850000),
+('OUT-SEED-003', 'PRP-MELATI-001', '2026-12-08', 'Kebersihan', 'Perlengkapan dan jasa kebersihan', 400000);
 
 SET FOREIGN_KEY_CHECKS = 1;

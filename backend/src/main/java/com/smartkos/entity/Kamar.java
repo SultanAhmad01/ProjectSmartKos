@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 @Entity
@@ -23,6 +24,10 @@ public abstract class Kamar {
 
     @Column(name = "status_terisi", nullable = false)
     private boolean statusTerisi;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "id_properti")
+    private PropertiKos properti;
 
     @OneToMany(mappedBy = "kamar", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     @OrderBy("kodeFasilitas ASC")
@@ -66,6 +71,13 @@ public abstract class Kamar {
 
     public boolean isStatusTerisi() { return statusTerisi; }
     public void setStatusTerisi(boolean statusTerisi) { this.statusTerisi = statusTerisi; }
+
+    @JsonIgnore
+    public PropertiKos getProperti() { return properti; }
+    public void setProperti(PropertiKos properti) { this.properti = properti; }
+    public String getIdProperti() { return properti == null ? null : properti.getIdProperti(); }
+    public String getNamaProperti() { return properti == null ? "Kos Melati Indah" : properti.getNamaProperti(); }
+    public String getAlamatProperti() { return properti == null ? "Jl. Veteran No. 45, Gresik" : properti.getAlamatLengkap(); }
 
     public List<Fasilitas> getDaftarFasilitas() { return daftarFasilitas; }
     public void setDaftarFasilitas(List<Fasilitas> daftarFasilitas) {

@@ -1,8 +1,8 @@
 # Database SmartKos
 
-Data contoh aplikasi disimpan di `smartkos_seed.sql`. Data tersebut **bukan lagi dimasukkan oleh `DataSeeder.java`** dan tidak dibuat ulang ke memory saat aplikasi startup.
+Data awal SmartKos tersimpan di `smartkos_seed.sql`. Aplikasi tidak lagi menggunakan `DataSeeder.java` untuk mengisi data awal ke memori.
 
-## Urutan instalasi database
+## Urutan instalasi
 
 1. Jalankan MySQL dari Laragon.
 2. Buat database:
@@ -13,16 +13,22 @@ Data contoh aplikasi disimpan di `smartkos_seed.sql`. Data tersebut **bukan lagi
    COLLATE utf8mb4_unicode_ci;
    ```
 
-3. Pastikan `backend/src/main/resources/application.properties` mengarah ke MySQL Laragon.
-4. Jalankan backend satu kali. Hibernate akan membuat tabel berdasarkan JPA entity karena konfigurasi development memakai `spring.jpa.hibernate.ddl-auto=update`.
-5. Buka phpMyAdmin atau HeidiSQL, pilih database `smartkos`, lalu import `smartkos_seed.sql`.
-6. Restart backend, lalu login di frontend.
+3. Pastikan konfigurasi backend mengarah ke MySQL Laragon.
+4. Jalankan backend satu kali agar Hibernate membuat tabel berdasarkan entity JPA.
+5. Import `smartkos_seed.sql` ke database `smartkos` melalui phpMyAdmin atau HeidiSQL.
+6. Restart backend, lalu jalankan frontend.
 
-`smartkos_seed.sql` memakai `INSERT IGNORE`, jadi aman diimpor ulang untuk row yang primary key-nya sudah ada. Jika ingin mengulang database dari nol, hapus database `smartkos`, buat ulang, jalankan backend, lalu import seed.
+Seed menggunakan `INSERT IGNORE`. Untuk mengulang dari nol, hapus database, buat ulang, jalankan backend, kemudian import ulang file seed.
+
+## Isi data contoh
+
+- Pemilik: Bapak Hendra
+- Properti: Kos Melati Indah, Jl. Veteran No. 45, Gresik
+- Kamar: A-01, A-02 (Reguler), B-01 sampai B-04 (VIP)
+- Penghuni: Rizky Pratama, Nadia Putri, Dimas Prasetyo
+- Fasilitas kamar, kontrak, tagihan, keluhan, transaksi, dan pengeluaran contoh
 
 ## Akun demo
-
-Password disimpan menggunakan BCrypt hash. Hash untuk keempat akun demo sudah diverifikasi terhadap password yang tercantum di bawah.
 
 | Role | Username | Password |
 |---|---|---|
@@ -31,16 +37,15 @@ Password disimpan menggunakan BCrypt hash. Hash untuk keempat akun demo sudah di
 | Penghuni | `nadia` | `nadia123` |
 | Penghuni | `dimas` | `dimas123` |
 
-Ganti password akun demo sebelum aplikasi digunakan di luar lingkungan tugas kuliah.
+Password disimpan menggunakan BCrypt hash.
 
-## Konfigurasi koneksi
+## Kontak publik
 
-Default di `application.properties`:
+Nomor WhatsApp dan akun Instagram tidak ditentukan di seed. Isi nilainya pada `frontend/src/config/contact.js` setelah kontak resmi disepakati.
 
-- Host: `localhost`
-- Port: `3306`
-- Database: `smartkos`
-- Username: `root`
-- Password: kosong
 
-Jika Laragon memakai konfigurasi berbeda, atur environment variables `DB_URL`, `DB_USERNAME`, dan `DB_PASSWORD`.
+## Catatan data dan UI
+
+- Data seed menggunakan properti Kos Melati Indah di Gresik dan kamar Reguler/VIP, bukan nama properti contoh dari PDF desain.
+- Foto di `frontend/public/images/` diambil dari file desain sebagai placeholder visual. Ganti dengan foto asli sebelum publikasi.
+- Tabel `booking` belum diisi contoh booking agar status kamar, kontrak, dan tagihan tidak tumpang tindih dengan seed kontrak aktif. Booking baru dibuat melalui form penghuni.

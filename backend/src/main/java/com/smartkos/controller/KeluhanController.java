@@ -21,8 +21,9 @@ public class KeluhanController {
         this.kosService = kosService;
     }
 
-    public record CreateKeluhanRequest(String nikPenghuni, String nomorKamar, String deskripsi) {}
-    public record UpdateStatusRequest(String statusBaru) {}
+    public record CreateKeluhanRequest(String nikPenghuni, String nomorKamar, String judul, String kategori,
+            String deskripsi, String fotoUrl, String waktuAkses) {}
+    public record UpdateStatusRequest(String statusBaru, String penanggungJawab, String jadwalKunjungan) {}
 
     @GetMapping
     public List<Keluhan> getAllKeluhan() {
@@ -55,9 +56,12 @@ public class KeluhanController {
             return ResponseEntity.badRequest().body(Map.of("error", "Kamar dan deskripsi wajib diisi."));
         }
 
-        Keluhan keluhan = penghuni.ajukanKeluhan(
+        Keluhan keluhan = new Keluhan(
                 "KLH-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase(),
-                request.nomorKamar(), request.deskripsi().trim());
+                penghuni, request.nomorKamar(),
+                request.judul() == null || request.judul().isBlank() ? "Laporan kerusakan" : request.judul().trim(),
+                request.kategori() == null || request.kategori().isBlank() ? "Lainnya" : request.kategori().trim(),
+                request.deskripsi().trim(), request.fotoUrl(), request.waktuAkses(), "Diajukan");
         return ResponseEntity.status(HttpStatus.CREATED).body(kosService.tambahKeluhan(keluhan));
     }
 
@@ -70,6 +74,8 @@ public class KeluhanController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", "Keluhan tidak ditemukan."));
         }
         keluhan.updateStatus(request.statusBaru());
+        if (request.penanggungJawab() != null) keluhan.setPenanggungJawab(request.penanggungJawab());
+        if (request.jadwalKunjungan() != null) keluhan.setJadwalKunjungan(request.jadwalKunjungan());
         return ResponseEntity.ok(kosService.simpanKeluhan(keluhan));
     }
 
