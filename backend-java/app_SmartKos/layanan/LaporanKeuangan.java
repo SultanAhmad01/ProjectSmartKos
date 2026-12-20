@@ -68,6 +68,7 @@ public class LaporanKeuangan {
                 count++;
                 subtotal += t.hitungTotal();
                 sb.append(count).append(". ID: ").append(t.getIdTagihan())
+                        .append(" | Nama Penghuni: ").append(t.getNamaPenghuni())
                         .append(" | Bulan: ").append(t.getBulanTagihan())
                         .append(" | Nominal: Rp ").append(String.format("%,.2f", t.hitungTotal()))
                         .append("\n");
@@ -80,6 +81,35 @@ public class LaporanKeuangan {
             sb.append("----------------------------------------\n");
             sb.append("Total (").append(count).append(" Tagihan): Rp ").append(String.format("%,.2f", subtotal))
                     .append("\n");
+        }
+        sb.append("========================================");
+        return sb.toString();
+    }
+
+    public String cetakLaporanDetail() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("========================================\n");
+        sb.append("DETAIL LAPORAN KEUANGAN KOS - PERIODE: ").append(periodeBulan).append("\n");
+        sb.append("========================================\n");
+        sb.append("Jumlah Kamar Terisi : ").append(jumlahKamarTerisi).append(" Kamar\n");
+        sb.append("Total Pemasukan     : Rp ").append(String.format("%,.2f", totalPemasukan)).append("\n");
+        sb.append("Total Tunggakan     : Rp ").append(String.format("%,.2f", totalTunggakan)).append("\n");
+        sb.append("========================================\n");
+        sb.append("RIWAYAT TAGIHAN:\n");
+
+        if (riwayatTagihan.isEmpty()) {
+            sb.append("Tidak ada data tagihan untuk periode ini.\n");
+        } else {
+            int count = 0;
+            for (Tagihan t : riwayatTagihan) {
+                count++;
+                sb.append(count).append(". ID: ").append(t.getIdTagihan())
+                        .append(" | Nama Penghuni: ").append(t.getNamaPenghuni())
+                        .append(" | Bulan: ").append(t.getBulanTagihan())
+                        .append(" | Nominal: Rp ").append(String.format("%,.2f", t.hitungTotal()))
+                        .append(" | Status: ").append(t.isStatusLunas() ? "LUNAS" : "BELUM LUNAS")
+                        .append("\n");
+            }
         }
         sb.append("========================================");
         return sb.toString();

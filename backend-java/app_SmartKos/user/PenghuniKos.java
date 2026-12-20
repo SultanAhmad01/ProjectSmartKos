@@ -22,6 +22,10 @@ public class PenghuniKos extends User {
         return this.nik;
     }
 
+    public String getNamaPenghuni() {
+        return super.getNama();
+    }
+
     public String getPekerjaan() {
         return this.pekerjaan;
     }

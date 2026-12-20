@@ -203,7 +203,8 @@ public class Main {
                     System.out.println("\nPilihan Laporan:");
                     System.out.println("1. Ringkas");
                     System.out.println("2. Filter Status");
-                    System.out.print("Pilih jenis laporan (1 / 2): ");
+                    System.out.println("3. Detail");
+                    System.out.print("Pilih jenis laporan (1 / 2 / 3): ");
                     String pilihanBox5 = scanner.nextLine().trim();
 
                     laporan.hitungRekapBulanan(kosService.getListTagihan(), kosService.getListKamar());
@@ -222,6 +223,8 @@ public class Main {
                         }
                     } else if (pilihanBox5.equals("1") || pilihanBox5.equalsIgnoreCase("Ringkas")) {
                         System.out.println(laporan.cetakLaporanRingkas());
+                    } else if (pilihanBox5.equals("3") || pilihanBox5.equalsIgnoreCase("Detail")) {
+                        System.out.println(laporan.cetakLaporanDetail());
                     } else {
                         System.out.println("[!] Pilihan laporan tidak valid.");
                     }
@@ -287,11 +290,11 @@ public class Main {
                             Tagihan tagihanBaru = new Tagihan(
                                     idTagihan,
                                     penghuni.getNik(),
+                                    penghuni.getNamaPenghuni(),
                                     "Desember 2026",
                                     kamarDipilih.hitungTotalHargaSewa(),
                                     0.0,
-                                    false
-                            );
+                                    false);
                             kosService.tambahTagihan(tagihanBaru);
                             System.out.println(
                                     "Berhasil menyewa kamar " + noKamar + "! Tagihan " + idTagihan + " telah dibuat.");
@@ -332,7 +335,8 @@ public class Main {
                         if (milikPenghuni && t.getIdTagihan().equalsIgnoreCase(idTgh) && !t.isStatusLunas()) {
                             tagihanDitemukan = true;
                             try {
-                                System.out.print("Punya kode promo diskon? Masukkan nominal diskon (0 jika tidak ada): ");
+                                System.out
+                                        .print("Punya kode promo diskon? Masukkan nominal diskon (0 jika tidak ada): ");
                                 double diskon = Double.parseDouble(scanner.nextLine().trim());
                                 if (diskon < 0) {
                                     System.out.println("[!] Nominal diskon tidak boleh negatif.");
