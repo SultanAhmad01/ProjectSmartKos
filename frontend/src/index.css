@@ -1,0 +1,78 @@
+:root {
+  /* === Core Brand Palette === */
+  --imperial-blue: #0a2463ff;
+  --blue-bell: #3e92ccff;
+  --ghost-white: #fffaffff;
+  --magenta-bloom: #d8315bff;
+  --dusk-blue: #3d5a80ff;
+  --powder-blue: #98c1d9ff;
+  --light-cyan: #e0fbfcff;
+  --burnt-peach: #ee6c4dff;
+
+  /* === Surface & Text Tokens === */
+  --bg: #f1f7fa;
+  --surface: var(--ghost-white);
+  --surface-tint: var(--light-cyan);
+  --primary: var(--blue-bell);
+  --primary-dark: var(--imperial-blue);
+  --vip: var(--magenta-bloom);
+  --vip-bg: #fde8ee;
+  --vip-border: #f3a6ba;
+  --text: var(--imperial-blue);
+  --muted: var(--dusk-blue);
+  --border: var(--powder-blue);
+
+  /* === Semantic Status Palette (Scannability) === */
+  /* Hijau: Aman / Tersedia / Lunas */
+  --status-green: #15803d;
+  --status-green-hover: #166534;
+  --status-green-bg: #dcfce7;
+  --status-green-border: #86efac;
+
+  /* Kuning/Amber: Peringatan Dini / Menunggu */
+  --status-amber: #b45309;
+  --status-amber-bg: #fef3c7;
+  --status-amber-border: #fcd34d;
+
+  /* Merah: Mendesak / Terlambat / Keterlambatan */
+  --status-red: #b91c1c;
+  --status-red-hover: #991b1b;
+  --status-red-bg: #fee2e2;
+  --status-red-border: #fca5a5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+body {
+  background: linear-gradient(
+    180deg,
+    rgba(224, 251, 252, 0.55) 0%,
+    var(--bg) 280px
+  );
+  color: var(--text);
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--dusk-blue);
+}

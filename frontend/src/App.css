@@ -1,0 +1,637 @@
+.sk-app {
+  min-height: 100vh;
+  padding-bottom: 48px;
+}
+
+/* ==================== Header ==================== */
+.sk-header {
+  background: var(--imperial-blue);
+  border-bottom: 3px solid var(--blue-bell);
+  padding: 14px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 4px 14px rgba(10, 36, 99, 0.16);
+}
+
+.sk-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sk-brand h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: var(--ghost-white);
+  letter-spacing: 0.8px;
+}
+
+.sk-user-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sk-user-name {
+  font-size: 0.9rem;
+  color: var(--light-cyan);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sk-user-name strong {
+  color: var(--ghost-white);
+}
+
+.sk-user-bar .sk-badge-vip {
+  background: var(--magenta-bloom);
+  color: var(--ghost-white);
+  border-color: var(--magenta-bloom);
+}
+
+/* Semantic Header Status Pill */
+.sk-status {
+  font-size: 0.78rem;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.sk-status-ok {
+  background: var(--status-green-bg);
+  color: var(--status-green);
+  border-color: var(--status-green-border);
+}
+
+.sk-status-err {
+  background: var(--status-red-bg);
+  color: var(--status-red);
+  border-color: var(--status-red-border);
+}
+
+/* ==================== Main & Alerts ==================== */
+.sk-main {
+  max-width: 1120px;
+  margin: 24px auto;
+  padding: 0 20px;
+}
+
+.sk-alert {
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.sk-alert-success {
+  background: var(--status-green-bg);
+  color: var(--status-green);
+  border-color: var(--status-green-border);
+}
+
+.sk-alert-error {
+  background: var(--status-red-bg);
+  color: var(--status-red);
+  border-color: var(--status-red-border);
+}
+
+/* ==================== Cards & Layout ==================== */
+.sk-card {
+  background: var(--surface);
+  border: 1px solid var(--powder-blue);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px rgba(10, 36, 99, 0.05);
+}
+
+.sk-card-title {
+  margin-top: 0;
+  color: var(--imperial-blue);
+}
+
+.sk-card-highlight-blue {
+  background: var(--light-cyan);
+  border: 1.5px solid var(--blue-bell);
+}
+
+.sk-card-highlight-green {
+  background: #f0fdf4;
+  border: 1.5px solid var(--status-green-border);
+}
+
+.sk-grid-guest {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 840px) {
+  .sk-grid-guest {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================== Navigation Tabs ==================== */
+.sk-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.sk-tab {
+  border: 1px solid var(--powder-blue);
+  background: var(--ghost-white);
+  color: var(--dusk-blue);
+  padding: 9px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.sk-tab:hover {
+  background: var(--light-cyan);
+  color: var(--imperial-blue);
+  border-color: var(--blue-bell);
+}
+
+.sk-tab-active {
+  background: var(--imperial-blue);
+  color: var(--ghost-white);
+  border-color: var(--imperial-blue);
+  box-shadow: 0 3px 10px rgba(10, 36, 99, 0.2);
+}
+
+.sk-tab-active:hover {
+  background: var(--dusk-blue);
+  color: var(--ghost-white);
+  border-color: var(--dusk-blue);
+}
+
+/* ==================== Filter Bar ==================== */
+.sk-filter-box {
+  background: var(--light-cyan);
+  border: 1px solid var(--powder-blue);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sk-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sk-filter-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--dusk-blue);
+}
+
+.sk-filter-count {
+  font-size: 0.85rem;
+  color: var(--imperial-blue);
+  font-weight: 700;
+}
+
+.sk-pill {
+  border: 1px solid var(--powder-blue);
+  background: var(--ghost-white);
+  color: var(--imperial-blue);
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.sk-pill:hover {
+  border-color: var(--blue-bell);
+}
+
+.sk-pill-active {
+  background: var(--blue-bell);
+  color: var(--ghost-white);
+  border-color: var(--blue-bell);
+}
+
+.sk-pill-vip {
+  border-color: var(--vip-border);
+  color: var(--magenta-bloom);
+}
+
+.sk-pill-vip:hover {
+  background: var(--vip-bg);
+}
+
+.sk-pill-vip-active {
+  background: var(--magenta-bloom);
+  color: var(--ghost-white);
+  border-color: var(--magenta-bloom);
+}
+
+.sk-link-btn {
+  background: none;
+  border: none;
+  color: var(--burnt-peach);
+  cursor: pointer;
+  font-size: 0.83rem;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* ==================== Room Cards ==================== */
+.sk-rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+  gap: 14px;
+}
+
+.sk-room-card {
+  border: 1px solid var(--powder-blue);
+  border-top: 4px solid var(--blue-bell);
+  border-radius: 12px;
+  padding: 16px;
+  background: var(--ghost-white);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.sk-room-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(10, 36, 99, 0.08);
+}
+
+.sk-room-vip {
+  border-top: 4px solid var(--magenta-bloom);
+}
+
+.sk-room-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.sk-room-title {
+  margin: 5px 0 0;
+  font-size: 1.08rem;
+  color: var(--imperial-blue);
+}
+
+.sk-room-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+  color: var(--dusk-blue);
+}
+
+.sk-price {
+  color: var(--imperial-blue);
+  font-weight: 800;
+  font-size: 1.04rem;
+}
+
+.sk-room-action {
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+/* ==================== Badges & Semantic Status Pills ==================== */
+.sk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  letter-spacing: 0.2px;
+}
+
+/* Tier Badges (Brand Palette) */
+.sk-badge-vip {
+  background: var(--vip-bg);
+  color: var(--magenta-bloom);
+  border-color: var(--vip-border);
+}
+
+.sk-badge-reg {
+  background: var(--light-cyan);
+  color: var(--imperial-blue);
+  border-color: var(--powder-blue);
+}
+
+/* Semantic Status Badges (Hijau / Kuning-Amber / Merah) */
+.sk-badge-success {
+  background: var(--status-green-bg);
+  color: var(--status-green);
+  border-color: var(--status-green-border);
+}
+
+.sk-badge-warn {
+  background: var(--status-amber-bg);
+  color: var(--status-amber);
+  border-color: var(--status-amber-border);
+}
+
+.sk-badge-danger {
+  background: var(--status-red-bg);
+  color: var(--status-red);
+  border-color: var(--status-red-border);
+}
+
+/* Quick Status Legend (Scannability Helper) */
+.sk-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 0.8rem;
+  color: var(--dusk-blue);
+  align-items: center;
+}
+
+/* Facility Tags */
+.sk-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sk-tag {
+  background: var(--light-cyan);
+  color: var(--dusk-blue);
+  border: 1px solid var(--powder-blue);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+/* ==================== Buttons ==================== */
+.sk-btn {
+  background: var(--blue-bell);
+  color: var(--ghost-white);
+  border: none;
+  padding: 9px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.88rem;
+  transition: background-color 0.15s ease;
+}
+
+.sk-btn:hover {
+  background: var(--imperial-blue);
+}
+
+.sk-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.sk-btn-full {
+  width: 100%;
+}
+
+.sk-btn-peach {
+  background: var(--burnt-peach);
+  color: var(--ghost-white);
+  border: none;
+  padding: 9px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.sk-btn-peach:hover {
+  background: #d95636;
+}
+
+.sk-btn-outline {
+  background: var(--ghost-white);
+  color: var(--dusk-blue);
+  border: 1px solid var(--powder-blue);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.sk-btn-outline:hover {
+  background: var(--light-cyan);
+  color: var(--imperial-blue);
+  border-color: var(--blue-bell);
+}
+
+.sk-btn-success {
+  background: var(--status-green);
+  color: var(--ghost-white);
+  border: none;
+  padding: 7px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+.sk-btn-success:hover {
+  background: var(--status-green-hover);
+}
+
+/* Logout / Warm Attention Button */
+.sk-btn-danger {
+  background: var(--burnt-peach);
+  color: var(--ghost-white);
+  border: none;
+  padding: 8px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.85rem;
+  transition: background-color 0.15s ease;
+}
+
+.sk-btn-danger:hover {
+  background: #d95636;
+}
+
+.sk-actions-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ==================== Forms ==================== */
+.sk-input,
+.sk-select,
+.sk-textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--powder-blue);
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-family: inherit;
+  background: var(--ghost-white);
+  color: var(--imperial-blue);
+}
+
+.sk-input:focus,
+.sk-select:focus,
+.sk-textarea:focus {
+  outline: none;
+  border-color: var(--blue-bell);
+  box-shadow: 0 0 0 3px rgba(62, 146, 204, 0.22);
+}
+
+.sk-input-readonly {
+  background: var(--light-cyan);
+}
+
+.sk-form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.sk-form-inline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+
+.sk-demo-box {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--powder-blue);
+}
+
+.sk-demo-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* ==================== Tables, Stats & Reports ==================== */
+.sk-table-wrap {
+  overflow-x: auto;
+}
+
+.sk-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.sk-table th,
+.sk-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--powder-blue);
+}
+
+.sk-table th {
+  background: var(--light-cyan);
+  color: var(--imperial-blue);
+  font-weight: 700;
+  border-bottom: 2px solid var(--blue-bell);
+}
+
+.sk-table tbody tr:hover {
+  background: rgba(224, 251, 252, 0.45);
+}
+
+.sk-pre {
+  background: var(--imperial-blue);
+  color: var(--ghost-white);
+  border-left: 4px solid var(--blue-bell);
+  padding: 16px;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.sk-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.sk-stat {
+  background: var(--light-cyan);
+  border: 1px solid var(--powder-blue);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.sk-stat small {
+  color: var(--dusk-blue);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.sk-stat strong {
+  font-size: 1.18rem;
+  color: var(--imperial-blue);
+}
+
+.sk-muted {
+  color: var(--dusk-blue);
+}
+
+.sk-text-success {
+  color: var(--status-green) !important;
+}
+
+.sk-text-warn {
+  color: var(--status-amber) !important;
+}
+
+.sk-text-danger {
+  color: var(--status-red) !important;
+}
