@@ -2,6 +2,7 @@ package app_SmartKos;
 
 import java.util.ArrayList;
 import java.util.Scanner;
+
 import app_SmartKos.user.*;
 import app_SmartKos.kamar.*;
 import app_SmartKos.pembayaran.*;
@@ -20,13 +21,13 @@ public class Main {
         boolean berjalan = true;
         while (berjalan) {
             System.out.println("\n========================================");
-            System.out.println("                 SMART KOS               ");
+            System.out.println("                 SMART KOS              ");
             System.out.println("========================================");
             System.out.println("1. Login");
             System.out.println("2. Lihat Daftar Kamar Kosong");
             System.out.println("0. Keluar Program");
             System.out.print("Pilih menu: ");
-            String pilihan = scanner.nextLine();
+            String pilihan = scanner.nextLine().trim();
 
             switch (pilihan) {
                 case "1":
@@ -40,7 +41,7 @@ public class Main {
                     System.out.println("Terima kasih telah menggunakan SmartKos.");
                     break;
                 default:
-                    System.out.println("Pilihan tidak valid!, silakan coba lagi.");
+                    System.out.println("[!] Pilihan tidak valid, silakan coba lagi.");
             }
         }
         scanner.close();
@@ -79,6 +80,21 @@ public class Main {
             System.out.printf("- Kamar %s [%s] | Total Harga/Bulan: Rp %,.2f%n",
                     k.getNomorKamar(), tipe, k.hitungTotalHargaSewa());
         }
+    }
+
+    private static ArrayList<Kamar> getKamarAktifPenghuni(PenghuniKos penghuni) {
+        ArrayList<Kamar> kamarAktif = new ArrayList<>();
+        for (KontrakSewa kontrak : kosService.getListKontrak()) {
+            if (kontrak.isAktif()
+                    && kontrak.getPenghuni() != null
+                    && kontrak.getKamar() != null
+                    && kontrak.getPenghuni().getIDUser().equals(penghuni.getIDUser())) {
+                if (!kamarAktif.contains(kontrak.getKamar())) {
+                    kamarAktif.add(kontrak.getKamar());
+                }
+            }
+        }
+        return kamarAktif;
     }
 
     public static void menuPemilik(PemilikKos pemilik) {
@@ -274,7 +290,8 @@ public class Main {
                                     "Desember 2026",
                                     kamarDipilih.hitungTotalHargaSewa(),
                                     0.0,
-                                    false);
+                                    false
+                            );
                             kosService.tambahTagihan(tagihanBaru);
                             System.out.println(
                                     "Berhasil menyewa kamar " + noKamar + "! Tagihan " + idTagihan + " telah dibuat.");
@@ -315,8 +332,7 @@ public class Main {
                         if (milikPenghuni && t.getIdTagihan().equalsIgnoreCase(idTgh) && !t.isStatusLunas()) {
                             tagihanDitemukan = true;
                             try {
-                                System.out
-                                        .print("Punya kode promo diskon? Masukkan nominal diskon (0 jika tidak ada): ");
+                                System.out.print("Punya kode promo diskon? Masukkan nominal diskon (0 jika tidak ada): ");
                                 double diskon = Double.parseDouble(scanner.nextLine().trim());
                                 if (diskon < 0) {
                                     System.out.println("[!] Nominal diskon tidak boleh negatif.");
@@ -348,13 +364,60 @@ public class Main {
                     }
                     break;
 
-                case "4": // Ajukan Keluhan Fasilitas
-                    System.out.print("Nomor Kamar Anda: ");
-                    String kmr = scanner.nextLine().trim();
-                    System.out.print("Deskripsi Keluhan: ");
-                    String desc = scanner.nextLine().trim();
-                    String idKlh = "KLH-00" + (kosService.getListKeluhan().size() + 1);
+                case "4": // Ajukan Keluhan Fasilitas (Deteksi Otomatis / Dropdown Kamar Aktif)
+                    System.out.println("\n--- AJUKAN KELUHAN FASILITAS ---");
+                    ArrayList<Kamar> kamarMilikPenghuni = getKamarAktifPenghuni(penghuni);
 
+                    if (kamarMilikPenghuni.isEmpty()) {
+                        System.out.println("[!] Anda belum memiliki kontrak sewa kamar yang aktif.");
+                        System.out.println("    Silakan sewa kamar terlebih dahulu sebelum mengajukan keluhan.");
+                        break;
+                    }
+
+                    String kmr;
+                    if (kamarMilikPenghuni.size() == 1) {
+                        // Deteksi langsung jika penghuni hanya menyewa 1 kamar
+                        Kamar kamarSatu = kamarMilikPenghuni.get(0);
+                        kmr = kamarSatu.getNomorKamar();
+                        String tipe = (kamarSatu instanceof KamarVIP) ? "VIP" : "Reguler";
+                        System.out.println("Kamar terdeteksi otomatis: Kamar " + kmr + " [" + tipe + "]");
+                    } else {
+                        // Tampilan mirip dropdown jika penghuni menyewa lebih dari 1 kamar
+                        System.out.println("Pilih kamar aktif Anda yang mengalami kendala:");
+                        for (int i = 0; i < kamarMilikPenghuni.size(); i++) {
+                            Kamar k = kamarMilikPenghuni.get(i);
+                            String tipe = (k instanceof KamarVIP) ? "VIP" : "Reguler";
+                            System.out.printf("%d. Kamar %s [%s]%n", (i + 1), k.getNomorKamar(), tipe);
+                        }
+                        System.out.println("0. Batal");
+                        System.out.print("Pilih nomor (1-" + kamarMilikPenghuni.size() + "): ");
+
+                        int indeksPilihan;
+                        try {
+                            indeksPilihan = Integer.parseInt(scanner.nextLine().trim());
+                        } catch (NumberFormatException e) {
+                            System.out.println("[!] Pilihan kamar harus berupa angka.");
+                            break;
+                        }
+
+                        if (indeksPilihan == 0) {
+                            break;
+                        }
+                        if (indeksPilihan < 1 || indeksPilihan > kamarMilikPenghuni.size()) {
+                            System.out.println("[!] Nomor pilihan kamar di luar jangkauan.");
+                            break;
+                        }
+                        kmr = kamarMilikPenghuni.get(indeksPilihan - 1).getNomorKamar();
+                    }
+
+                    System.out.print("Deskripsi Keluhan (atau Enter untuk batal): ");
+                    String desc = scanner.nextLine().trim();
+                    if (desc.isEmpty()) {
+                        System.out.println("Pengajuan keluhan dibatalkan.");
+                        break;
+                    }
+
+                    String idKlh = "KLH-00" + (kosService.getListKeluhan().size() + 1);
                     try {
                         // Validasi & pembuatan objek Keluhan dilakukan dulu sebelum mencetak log
                         Keluhan keluhanBaru = penghuni.ajukanKeluhan(idKlh, kmr, desc);
