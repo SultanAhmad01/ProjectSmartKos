@@ -1,108 +1,85 @@
 package com.smartkos.entity;
 
+import java.time.LocalDate;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "transaksi_pembayaran")
 public class TransaksiPembayaran implements IPembayaran {
+    @Id
+    @Column(name = "id_transaksi", length = 50)
     private String idTransaksi;
+
+    @ManyToOne(fetch = FetchType.EAGER, optional = false)
+    @JoinColumn(name = "id_tagihan", nullable = false)
     private Tagihan tagihan;
+
+    @Column(name = "tanggal_bayar", nullable = false, length = 20)
     private String tanggalBayar;
+
+    @Column(name = "metode_bayar", nullable = false, length = 40)
     private String metodeBayar;
 
-    public TransaksiPembayaran() {
+    @Column(name = "diskon_diterapkan", nullable = false)
+    private double diskonDiterapkan;
+
+    @Column(name = "jumlah_bayar", nullable = false)
+    private double jumlahBayar;
+
+    protected TransaksiPembayaran() {
     }
 
-    public TransaksiPembayaran(String idTransaksi, Tagihan tagihan, String tanggalBayar, String metodeBayar) {
+    public TransaksiPembayaran(String idTransaksi, Tagihan tagihan, String tanggalBayar,
+            String metodeBayar, double diskonDiterapkan, double jumlahBayar) {
         this.idTransaksi = idTransaksi;
         this.tagihan = tagihan;
-        this.tanggalBayar = tanggalBayar;
+        this.tanggalBayar = tanggalBayar == null || tanggalBayar.isBlank()
+                ? LocalDate.now().toString() : tanggalBayar;
         this.metodeBayar = metodeBayar;
+        this.diskonDiterapkan = diskonDiterapkan;
+        this.jumlahBayar = jumlahBayar;
     }
 
     @Override
     public boolean prosesBayar(double jumlah) {
-        if (tagihan == null) {
-            return false;
-        }
-        double totalWajibBayar = tagihan.hitungTotal();
-        if (jumlah >= totalWajibBayar) {
-            tagihan.setStatusLunas(true);
-            return true;
-        }
-        return false;
+        if (tagihan == null || tagihan.isStatusLunas()) return false;
+        double wajibBayar = tagihan.hitungTotal(diskonDiterapkan);
+        if (jumlah < wajibBayar) return false;
+        tagihan.setStatusLunas(true);
+        this.jumlahBayar = jumlah;
+        return true;
     }
+
     public boolean prosesBayar(double jumlah, double diskon) {
-        if (tagihan == null || diskon < 0) {
-            return false;
-        }
-        double totalWajibBayar = (diskon > 0) ? tagihan.hitungTotal(diskon) : tagihan.hitungTotal();
-        if (jumlah >= totalWajibBayar) {
-            this.diskonDiterapkan = diskon;
-            tagihan.setStatusLunas(true);
-            return true;
-        }
-        return false;
+        if (diskon < 0 || tagihan == null) return false;
+        this.diskonDiterapkan = diskon;
+        return prosesBayar(jumlah);
     }
-
-    public double getDiskonDiterapkan() {
-        return diskonDiterapkan;
-    }
-
 
     @Override
     public String cetakStruk() {
-        String idTag = (tagihan != null) ? tagihan.getIdTagihan() : "-";
-        String bulan = (tagihan != null) ? tagihan.getBulanTagihan() : "-";
-        double total = (tagihan != null)
-                ? ((diskonDiterapkan > 0) ? tagihan.hitungTotal(diskonDiterapkan) : tagihan.hitungTotal())
-                : 0.0;
-        String status = (tagihan != null && tagihan.isStatusLunas()) ? "LUNAS" : "BELUM LUNAS";
-
-        return "=== STRUK PEMBAYARAN KOS ===\n"
-                + "ID Transaksi : " + idTransaksi + "\n"
-                + "Tanggal Bayar: " + tanggalBayar + "\n"
-                + "Metode Bayar : " + metodeBayar + "\n"
-                + "ID Tagihan   : " + idTag + "\n"
-                + "Bulan        : " + bulan + "\n"
-                + (diskonDiterapkan > 0 ? "Diskon       : Rp" + String.format("%,.2f", diskonDiterapkan) + "\n" : "")
-                + "Total Bayar  : Rp" + String.format("%,.2f", total) + "\n"
-                + "Status       : " + status;
+        return "Invoice " + idTransaksi
+                + "\nTagihan: " + (tagihan == null ? "-" : tagihan.getIdTagihan())
+                + "\nTanggal: " + tanggalBayar
+                + "\nMetode: " + metodeBayar
+                + "\nTotal: " + getTotalDibayar();
     }
 
-    
-    // Getter & Setter
-    public String getIdTransaksi() {
-        return idTransaksi;
+    public double getTotalDibayar() {
+        return tagihan == null ? 0 : tagihan.hitungTotal(diskonDiterapkan);
     }
 
-    public void setIdTransaksi(String idTransaksi) {
-        this.idTransaksi = idTransaksi;
-    }
-
-    public Tagihan getTagihan() {
-        return tagihan;
-    }
-
-    public void setTagihan(Tagihan tagihan) {
-        this.tagihan = tagihan;
-    }
-
-    public String getTanggalBayar() {
-        return tanggalBayar;
-    }
-
-    public void setTanggalBayar(String tanggalBayar) {
-        this.tanggalBayar = tanggalBayar;
-    }
-
-    public String getMetodeBayar() {
-        return metodeBayar;
-    }
-
-    public void setMetodeBayar(String metodeBayar) {
-        this.metodeBayar = metodeBayar;
-    }
-
-
-    // Extras
-    private double diskonDiterapkan = 0.0;
-
-    
+    public String getIdTransaksi() { return idTransaksi; }
+    public void setIdTransaksi(String value) { idTransaksi = value; }
+    public Tagihan getTagihan() { return tagihan; }
+    public void setTagihan(Tagihan value) { tagihan = value; }
+    public String getTanggalBayar() { return tanggalBayar; }
+    public void setTanggalBayar(String value) { tanggalBayar = value; }
+    public String getMetodeBayar() { return metodeBayar; }
+    public void setMetodeBayar(String value) { metodeBayar = value; }
+    public double getDiskonDiterapkan() { return diskonDiterapkan; }
+    public void setDiskonDiterapkan(double value) { diskonDiterapkan = value; }
+    public double getJumlahBayar() { return jumlahBayar; }
+    public void setJumlahBayar(double value) { jumlahBayar = value; }
 }

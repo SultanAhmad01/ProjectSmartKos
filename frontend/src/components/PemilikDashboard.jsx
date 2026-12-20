@@ -3,6 +3,7 @@ import {
   getAllKamar,
   getAllKeluhan,
   getAllTagihan,
+  getAllTransaksi,
   getLaporan,
   tambahKamar,
   updateStatusKeluhan,
@@ -15,12 +16,13 @@ import RoomFilterBar from "./RoomFilterBar";
 const TABS = [
   ["kamar", "Daftar Kamar & Hunian"],
   ["tagihan", "Validasi Pembayaran"],
+  ["transaksi", "Riwayat Invoice"],
   ["keluhan", "Keluhan Penghuni"],
   ["laporan", "Laporan Keuangan"],
   ["profil", "Profil Pemilik"],
 ];
 
-export default function PemilikDashboard({ user, showNotice }) {
+export default function PemilikDashboard({ user, showNotice, onOpenInvoice }) {
   const [activeTab, setActiveTab] = useState("kamar");
 
   // Kamar & VIP filter
@@ -36,6 +38,7 @@ export default function PemilikDashboard({ user, showNotice }) {
   // Tagihan & Keluhan
   const [allTagihan, setAllTagihan] = useState([]);
   const [allKeluhan, setAllKeluhan] = useState([]);
+  const [allTransaksi, setAllTransaksi] = useState([]);
 
   // Laporan Keuangan
   const [laporanMode, setLaporanMode] = useState("RINGKAS");
@@ -57,12 +60,14 @@ export default function PemilikDashboard({ user, showNotice }) {
 
   const loadManagementData = useCallback(async () => {
     try {
-      const [tagihan, keluhan] = await Promise.all([
+      const [tagihan, keluhan, transaksi] = await Promise.all([
         getAllTagihan(),
         getAllKeluhan(),
+        getAllTransaksi(),
       ]);
       setAllTagihan(tagihan);
       setAllKeluhan(keluhan);
+      setAllTransaksi(transaksi);
     } catch (err) {
       showNotice("error", err.message);
     }
@@ -108,9 +113,12 @@ export default function PemilikDashboard({ user, showNotice }) {
 
   const handleValidasi = async (idTagihan) => {
     try {
-      await validasiTagihan(idTagihan);
+      const invoice = await validasiTagihan(idTagihan);
       await Promise.all([loadManagementData(), loadLaporan()]);
-      showNotice("success", `Tagihan ${idTagihan} berhasil divalidasi LUNAS.`);
+      showNotice("success", `Tagihan ${idTagihan} berhasil divalidasi dan invoice diterbitkan.`);
+      if (invoice?.idTransaksi) {
+        onOpenInvoice?.(invoice.idTransaksi);
+      }
     } catch (err) {
       showNotice("error", err.message);
     }
@@ -296,6 +304,55 @@ export default function PemilikDashboard({ user, showNotice }) {
               </tbody>
             </table>
           </div>
+        </section>
+      )}
+
+      {activeTab === "transaksi" && (
+        <section className="sk-card">
+          <div className="sk-section-heading">
+            <div>
+              <span className="sk-eyebrow">DOKUMEN PEMBAYARAN</span>
+              <h2 className="sk-card-title">Riwayat Transaksi & Invoice</h2>
+              <p className="sk-muted">Pemilik dapat membuka dan mengunduh ulang bukti pembayaran yang tersimpan.</p>
+            </div>
+            <span className="sk-summary-count">{allTransaksi.length} transaksi</span>
+          </div>
+          {allTransaksi.length === 0 ? (
+            <p className="sk-muted">Belum ada transaksi pembayaran.</p>
+          ) : (
+            <div className="sk-table-wrap">
+              <table className="sk-table">
+                <thead>
+                  <tr>
+                    <th>ID Transaksi</th>
+                    <th>Penghuni</th>
+                    <th>Tanggal</th>
+                    <th>Tagihan</th>
+                    <th>Metode</th>
+                    <th>Total Dibayar</th>
+                    <th>Invoice</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {allTransaksi.map((trx) => (
+                    <tr key={trx.idTransaksi}>
+                      <td><strong>{trx.idTransaksi}</strong></td>
+                      <td>{trx.namaPenghuni}<br /><small className="sk-muted">{trx.nikPenghuni}</small></td>
+                      <td>{trx.tanggalBayar}</td>
+                      <td>{trx.idTagihan}<br /><small className="sk-muted">{trx.bulanTagihan}</small></td>
+                      <td>{trx.metodeBayar}</td>
+                      <td>{formatRupiah(trx.jumlahDibayar)}</td>
+                      <td>
+                        <button type="button" className="sk-btn-outline" onClick={() => onOpenInvoice?.(trx.idTransaksi)}>
+                          Lihat Invoice
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </section>
       )}
 

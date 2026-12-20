@@ -7,6 +7,7 @@ import {
   getKamarKosong,
   getKeluhanPenghuni,
   getTagihanPenghuni,
+  getTransaksiPenghuni,
 } from "../api/api";
 import { formatRupiah, getTagihanStatusMeta } from "../utils/format";
 import RoomCard from "./RoomCard";
@@ -15,11 +16,12 @@ import RoomFilterBar from "./RoomFilterBar";
 const TABS = [
   ["kamar", "Kamar Kosong & Sewa"],
   ["tagihan", "Tagihan & Bayar"],
+  ["riwayat", "Riwayat Pembayaran"],
   ["keluhan", "Ajukan & Cek Keluhan"],
   ["profil", "Profil Saya"],
 ];
 
-export default function PenghuniDashboard({ user, showNotice }) {
+export default function PenghuniDashboard({ user, showNotice, onOpenInvoice }) {
   const [activeTab, setActiveTab] = useState("kamar");
 
   // Available rooms + VIP filter
@@ -35,7 +37,7 @@ export default function PenghuniDashboard({ user, showNotice }) {
   const [payDiskon, setPayDiskon] = useState(0);
   const [payMetode, setPayMetode] = useState("Transfer");
   const [payNominal, setPayNominal] = useState("");
-  const [lastStruk, setLastStruk] = useState("");
+  const [myTransaksi, setMyTransaksi] = useState([]);
 
   // Active rooms & Complaints
   const [myActiveRooms, setMyActiveRooms] = useState([]);
@@ -57,14 +59,16 @@ export default function PenghuniDashboard({ user, showNotice }) {
 
   const loadPenghuniData = useCallback(async () => {
     try {
-      const [tagihan, activeRooms, keluhan] = await Promise.all([
+      const [tagihan, activeRooms, keluhan, transaksi] = await Promise.all([
         getTagihanPenghuni(user.nik),
         getKamarAktifPenghuni(user.nik),
         getKeluhanPenghuni(user.nik),
+        getTransaksiPenghuni(user.nik),
       ]);
       setMyTagihan(tagihan);
       setMyActiveRooms(activeRooms);
       setMyKeluhan(keluhan);
+      setMyTransaksi(transaksi);
 
       setKeluhanRoom((prev) => {
         if (activeRooms.length === 0) return "";
@@ -123,19 +127,17 @@ export default function PenghuniDashboard({ user, showNotice }) {
     e.preventDefault();
     if (!payTarget) return;
     try {
-      const res = await bayarTagihan(payTarget.idTagihan, {
+      const invoice = await bayarTagihan(payTarget.idTagihan, {
         jumlahBayar: Number(payNominal),
         diskon: Number(payDiskon) || 0,
         metodeBayar: payMetode,
         tanggalBayar: new Date().toISOString().slice(0, 10),
       });
-      const paidId = payTarget.idTagihan;
-      setLastStruk(res.struk);
       setPayTarget(null);
       setPayDiskon(0);
       setPayNominal("");
       await loadPenghuniData();
-      showNotice("success", `Pembayaran ${paidId} berhasil!`);
+      onOpenInvoice?.(invoice.idTransaksi);
     } catch (err) {
       showNotice("error", err.message);
     }
@@ -291,13 +293,18 @@ export default function PenghuniDashboard({ user, showNotice }) {
             </span>
           </div>
           {payTarget && (
-            <form
-              onSubmit={handlePaySubmit}
-              className="sk-card sk-card-highlight-green"
-            >
-              <h3 className="sk-card-title">
-                Bayar {payTarget.idTagihan} ({payTarget.bulanTagihan})
-              </h3>
+            <div className="sk-modal-backdrop">
+              <form
+                onSubmit={handlePaySubmit}
+                className="sk-payment-modal"
+              >
+                <div className="sk-payment-modal-head">
+                  <span className="sk-eyebrow">KONFIRMASI PEMBAYARAN</span>
+                  <h3 className="sk-card-title">
+                    Selesaikan tagihan {payTarget.idTagihan}
+                  </h3>
+                  <p className="sk-muted">Periode {payTarget.bulanTagihan}. Periksa rincian sebelum melanjutkan.</p>
+                </div>
               <div className="sk-form-inline">
                 <div>
                   <label>Diskon Promo (Rp)</label>
@@ -351,13 +358,7 @@ export default function PenghuniDashboard({ user, showNotice }) {
                   Batal
                 </button>
               </div>
-            </form>
-          )}
-
-          {lastStruk && (
-            <div style={{ marginBottom: 16 }}>
-              <h4>Struk Pembayaran Terakhir</h4>
-              <pre className="sk-pre">{lastStruk}</pre>
+              </form>
             </div>
           )}
 
@@ -414,6 +415,52 @@ export default function PenghuniDashboard({ user, showNotice }) {
               </tbody>
             </table>
           </div>
+        </section>
+      )}
+
+      {activeTab === "riwayat" && (
+        <section className="sk-card">
+          <div className="sk-section-heading">
+            <div>
+              <span className="sk-eyebrow">BUKTI PEMBAYARAN</span>
+              <h2 className="sk-card-title">Riwayat Pembayaran Saya</h2>
+              <p className="sk-muted">Setiap transaksi yang berhasil memiliki invoice yang dapat diunduh kembali.</p>
+            </div>
+          </div>
+          {myTransaksi.length === 0 ? (
+            <p className="sk-muted">Belum ada transaksi pembayaran.</p>
+          ) : (
+            <div className="sk-table-wrap">
+              <table className="sk-table">
+                <thead>
+                  <tr>
+                    <th>ID Transaksi</th>
+                    <th>Tanggal</th>
+                    <th>Tagihan</th>
+                    <th>Metode</th>
+                    <th>Total Dibayar</th>
+                    <th>Invoice</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {myTransaksi.map((trx) => (
+                    <tr key={trx.idTransaksi}>
+                      <td><strong>{trx.idTransaksi}</strong></td>
+                      <td>{trx.tanggalBayar}</td>
+                      <td>{trx.idTagihan} · {trx.bulanTagihan}</td>
+                      <td>{trx.metodeBayar}</td>
+                      <td>{formatRupiah(trx.jumlahDibayar)}</td>
+                      <td>
+                        <button type="button" className="sk-btn-outline" onClick={() => onOpenInvoice?.(trx.idTransaksi)}>
+                          Lihat Invoice
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </section>
       )}
 

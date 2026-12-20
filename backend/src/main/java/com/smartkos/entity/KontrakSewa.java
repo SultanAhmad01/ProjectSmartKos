@@ -1,24 +1,36 @@
 package com.smartkos.entity;
 
-public class KontrakSewa {
+import jakarta.persistence.*;
 
-    // Atribut (Encapsulation)
+@Entity
+@Table(name = "kontrak_sewa")
+public class KontrakSewa {
+    @Id
+    @Column(name = "id_kontrak", length = 40)
     private String idKontrak;
+
+    @ManyToOne(fetch = FetchType.EAGER, optional = false)
+    @JoinColumn(name = "id_penghuni", nullable = false)
     private PenghuniKos penghuni;
+
+    @ManyToOne(fetch = FetchType.EAGER, optional = false)
+    @JoinColumn(name = "nomor_kamar", nullable = false)
     private Kamar kamar;
+
+    @Column(name = "tanggal_mulai", nullable = false, length = 20)
     private String tanggalMulai;
+
+    @Column(name = "durasi_bulan", nullable = false)
     private int durasiBulan;
+
+    @Column(nullable = false)
     private boolean aktif;
 
-    // Constructor
-    public KontrakSewa(
-            String idKontrak,
-            PenghuniKos penghuni,
-            Kamar kamar,
-            String tanggalMulai,
-            int durasiBulan,
-            boolean aktif) {
+    protected KontrakSewa() {
+    }
 
+    public KontrakSewa(String idKontrak, PenghuniKos penghuni, Kamar kamar,
+            String tanggalMulai, int durasiBulan, boolean aktif) {
         this.idKontrak = idKontrak;
         this.penghuni = penghuni;
         this.kamar = kamar;
@@ -27,69 +39,26 @@ public class KontrakSewa {
         this.aktif = aktif;
     }
 
-    // Menghitung estimasi total kontrak
     public double hitungEstimasiTotalKontrak() {
-        return kamar.hitungTotalHargaSewa() * durasiBulan;
+        return kamar == null ? 0 : kamar.hitungTotalHargaSewa() * durasiBulan;
     }
 
-
-    // Helper Getter
     public double getEstimasiTotalKontrak() {
         return hitungEstimasiTotalKontrak();
     }
 
+    public void akhiriKontrak() { this.aktif = false; }
 
-    // Mengakhiri kontrak
-    public void akhiriKontrak() {
-        this.aktif = false;
-    }
-
-    // Getter dan Setter
-    public String getIdKontrak() {
-        return idKontrak;
-    }
-
-    public void setIdKontrak(String idKontrak) {
-        this.idKontrak = idKontrak;
-    }
-
-    public PenghuniKos getPenghuni() {
-        return penghuni;
-    }
-
-    public void setPenghuni(PenghuniKos penghuni) {
-        this.penghuni = penghuni;
-    }
-
-    public Kamar getKamar() {
-        return kamar;
-    }
-
-    public void setKamar(Kamar kamar) {
-        this.kamar = kamar;
-    }
-
-    public String getTanggalMulai() {
-        return tanggalMulai;
-    }
-
-    public void setTanggalMulai(String tanggalMulai) {
-        this.tanggalMulai = tanggalMulai;
-    }
-
-    public int getDurasiBulan() {
-        return durasiBulan;
-    }
-
-    public void setDurasiBulan(int durasiBulan) {
-        this.durasiBulan = durasiBulan;
-    }
-
-    public boolean isAktif() {
-        return aktif;
-    }
-
-    public void setAktif(boolean aktif) {
-        this.aktif = aktif;
-    }
+    public String getIdKontrak() { return idKontrak; }
+    public void setIdKontrak(String value) { idKontrak = value; }
+    public PenghuniKos getPenghuni() { return penghuni; }
+    public void setPenghuni(PenghuniKos value) { penghuni = value; }
+    public Kamar getKamar() { return kamar; }
+    public void setKamar(Kamar value) { kamar = value; }
+    public String getTanggalMulai() { return tanggalMulai; }
+    public void setTanggalMulai(String value) { tanggalMulai = value; }
+    public int getDurasiBulan() { return durasiBulan; }
+    public void setDurasiBulan(int value) { durasiBulan = value; }
+    public boolean isAktif() { return aktif; }
+    public void setAktif(boolean value) { aktif = value; }
 }

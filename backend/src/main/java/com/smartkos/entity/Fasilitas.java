@@ -1,69 +1,58 @@
 package com.smartkos.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "fasilitas")
 public class Fasilitas {
-
-    // Atribut (Encapsulation)
+    @Id
+    @Column(name = "kode_fasilitas", length = 30)
     private String kodeFasilitas;
+
+    @Column(name = "nama_barang", nullable = false, length = 120)
     private String namaBarang;
-    private String kondisi;
-    private int jumlah;
 
-    // Constructor
-    public Fasilitas(
-            String kodeFasilitas,
-            String namaBarang,
-            String kondisi,
-            int jumlah) {
+    @Column(nullable = false, length = 50)
+    private String kondisi = "Baik";
 
+    @Column(nullable = false)
+    private int jumlah = 1;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "nomor_kamar")
+    @JsonIgnore
+    private Kamar kamar;
+
+    protected Fasilitas() {
+    }
+
+    public Fasilitas(String kodeFasilitas, String namaBarang, String kondisi, int jumlah) {
         this.kodeFasilitas = kodeFasilitas;
         this.namaBarang = namaBarang;
         this.kondisi = kondisi;
         this.jumlah = jumlah;
     }
 
-    // Overloaded constructor for default values
     public Fasilitas(String kodeFasilitas, String namaBarang) {
         this(kodeFasilitas, namaBarang, "Baik", 1);
     }
 
-    // Menampilkan detail fasilitas
     public String getDetailFasilitas() {
-        return "Kode Fasilitas : " + kodeFasilitas +
-                "\nNama Barang    : " + namaBarang +
-                "\nKondisi        : " + kondisi +
-                "\nJumlah         : " + jumlah;
+        return "Kode Fasilitas: " + kodeFasilitas + "\nNama Barang: " + namaBarang
+                + "\nKondisi: " + kondisi + "\nJumlah: " + jumlah;
     }
 
-    // Getter dan Setter
-    public String getKodeFasilitas() {
-        return kodeFasilitas;
-    }
+    public String getKodeFasilitas() { return kodeFasilitas; }
+    public void setKodeFasilitas(String value) { kodeFasilitas = value; }
+    public String getNamaBarang() { return namaBarang; }
+    public void setNamaBarang(String value) { namaBarang = value; }
+    public String getKondisi() { return kondisi; }
+    public void setKondisi(String value) { kondisi = value; }
+    public int getJumlah() { return jumlah; }
+    public void setJumlah(int value) { jumlah = value; }
 
-    public void setKodeFasilitas(String kodeFasilitas) {
-        this.kodeFasilitas = kodeFasilitas;
-    }
-
-    public String getNamaBarang() {
-        return namaBarang;
-    }
-
-    public void setNamaBarang(String namaBarang) {
-        this.namaBarang = namaBarang;
-    }
-
-    public String getKondisi() {
-        return kondisi;
-    }
-
-    public void setKondisi(String kondisi) {
-        this.kondisi = kondisi;
-    }
-
-    public int getJumlah() {
-        return jumlah;
-    }
-
-    public void setJumlah(int jumlah) {
-        this.jumlah = jumlah;
-    }
+    @JsonIgnore
+    public Kamar getKamar() { return kamar; }
+    public void setKamar(Kamar kamar) { this.kamar = kamar; }
 }

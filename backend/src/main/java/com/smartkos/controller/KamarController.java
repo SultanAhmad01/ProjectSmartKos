@@ -4,6 +4,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 import org.springframework.http.HttpStatus;
@@ -19,7 +20,6 @@ import com.smartkos.service.KosService;
 @RestController
 @RequestMapping("/api/kamar")
 public class KamarController {
-
     private final KosService kosService;
 
     public KamarController(KosService kosService) {
@@ -44,98 +44,77 @@ public class KamarController {
     }
 
     private List<Kamar> filterKamar(List<Kamar> source, String tipe, String vipKapasitas) {
-        boolean hasVipCapFilter = vipKapasitas != null && !vipKapasitas.isBlank();
-        Set<String> capTokens = hasVipCapFilter
-                ? Arrays.stream(vipKapasitas.split(","))
-                        .map(String::trim)
-                        .filter(s -> !s.isEmpty())
-                        .collect(Collectors.toSet())
+        boolean hasCapacityFilter = vipKapasitas != null && !vipKapasitas.isBlank();
+        Set<String> tokens = hasCapacityFilter
+                ? Arrays.stream(vipKapasitas.split(",")).map(String::trim)
+                        .filter(value -> !value.isEmpty()).collect(Collectors.toSet())
                 : Set.of();
 
         return source.stream().filter(kamar -> {
-            // 1. Filter by room type if specified
-            if ("VIP".equalsIgnoreCase(tipe) && !(kamar instanceof KamarVIP)) {
-                return false;
-            }
-            if ("REGULER".equalsIgnoreCase(tipe) && !(kamar instanceof KamarReguler)) {
-                return false;
-            }
+            if ("VIP".equalsIgnoreCase(tipe) && !(kamar instanceof KamarVIP)) return false;
+            if ("REGULER".equalsIgnoreCase(tipe) && !(kamar instanceof KamarReguler)) return false;
+            if (!hasCapacityFilter) return true;
+            if (!(kamar instanceof KamarVIP)) return false;
 
-            // 2. VIP-only multi-capacity filter (supports "1", "2", "3+", or exact numbers simultaneously)
-            if (hasVipCapFilter) {
-                if (!(kamar instanceof KamarVIP)) {
-                    return false; // When filtering VIP capacities, show matching VIP rooms only
+            return tokens.stream().anyMatch(token -> {
+                try {
+                    return token.endsWith("+")
+                            ? kamar.getKapasitas() >= Integer.parseInt(token.substring(0, token.length() - 1))
+                            : kamar.getKapasitas() == Integer.parseInt(token);
+                } catch (NumberFormatException ex) {
+                    return false;
                 }
-                int cap = kamar.getKapasitas();
-                return capTokens.stream().anyMatch(token -> {
-                    if (token.endsWith("+")) {
-                        try {
-                            int minCap = Integer.parseInt(token.substring(0, token.length() - 1));
-                            return cap >= minCap;
-                        } catch (NumberFormatException e) {
-                            return false;
-                        }
-                    }
-                    try {
-                        return cap == Integer.parseInt(token);
-                    } catch (NumberFormatException e) {
-                        return false;
-                    }
-                });
-            }
-
-            return true;
+            });
         }).toList();
     }
 
     @GetMapping("/{nomorKamar}")
     public ResponseEntity<?> getKamarByNomor(@PathVariable String nomorKamar) {
         Kamar kamar = kosService.cariKamarByNomor(nomorKamar);
-        if (kamar == null) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(Map.of("error", "Kamar " + nomorKamar + " tidak ditemukan"));
-        }
-        return ResponseEntity.ok(kamar);
+        return kamar == null
+                ? ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", "Kamar tidak ditemukan."))
+                : ResponseEntity.ok(kamar);
     }
 
     @PostMapping
-    public ResponseEntity<?> tambahKamar(@RequestBody CreateKamarRequest req) {
-        if (req.nomorKamar() == null || req.nomorKamar().isBlank()) {
-            return ResponseEntity.badRequest().body(Map.of("error", "Nomor kamar wajib diisi"));
+    public ResponseEntity<?> tambahKamar(@RequestBody CreateKamarRequest request) {
+        if (request.nomorKamar() == null || request.nomorKamar().isBlank()) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Nomor kamar wajib diisi."));
         }
-        if (kosService.cariKamarByNomor(req.nomorKamar()) != null) {
-            return ResponseEntity.badRequest().body(Map.of("error", "Nomor kamar sudah terdaftar"));
+        if (kosService.cariKamarByNomor(request.nomorKamar()) != null) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Nomor kamar sudah terdaftar."));
         }
 
-        boolean isVip = "VIP".equalsIgnoreCase(req.tipe());
-        int kapasitas = isVip
-                ? ((req.kapasitas() != null && req.kapasitas() > 0) ? req.kapasitas() : 1)
-                : 1;
+        boolean vip = "VIP".equalsIgnoreCase(request.tipe());
+        int kapasitas = vip && request.kapasitas() != null ? Math.max(request.kapasitas(), 1) : 1;
+        Kamar kamar = vip
+                ? new KamarVIP(request.nomorKamar().trim(), kapasitas)
+                : new KamarReguler(request.nomorKamar().trim(), false);
 
-        Kamar kamarBaru = isVip
-                ? new KamarVIP(req.nomorKamar(), kapasitas)
-                : new KamarReguler(req.nomorKamar(), false);
-
-        kosService.tambahKamar(kamarBaru);
-        return ResponseEntity.status(HttpStatus.CREATED).body(kamarBaru);
+        return ResponseEntity.status(HttpStatus.CREATED).body(kosService.tambahKamar(kamar));
     }
 
     @PostMapping("/{nomorKamar}/fasilitas")
     public ResponseEntity<?> tambahFasilitas(
             @PathVariable String nomorKamar,
-            @RequestBody CreateFasilitasRequest req) {
+            @RequestBody CreateFasilitasRequest request) {
         Kamar kamar = kosService.cariKamarByNomor(nomorKamar);
         if (kamar == null) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(Map.of("error", "Kamar tidak ditemukan"));
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", "Kamar tidak ditemukan."));
         }
-        String kode = (req.kodeFasilitas() != null && !req.kodeFasilitas().isBlank())
-                ? req.kodeFasilitas() : "FAS-" + (kamar.getDaftarFasilitas().size() + 1);
-        String kondisi = (req.kondisi() != null && !req.kondisi().isBlank()) ? req.kondisi() : "Baik";
-        int jumlah = (req.jumlah() != null && req.jumlah() > 0) ? req.jumlah() : 1;
+        if (request.namaBarang() == null || request.namaBarang().isBlank()) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Nama barang wajib diisi."));
+        }
 
-        Fasilitas fasilitas = new Fasilitas(kode, req.namaBarang(), kondisi, jumlah);
+        String code = request.kodeFasilitas() == null || request.kodeFasilitas().isBlank()
+                ? "FAS-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase()
+                : request.kodeFasilitas().trim();
+        Fasilitas fasilitas = new Fasilitas(
+                code,
+                request.namaBarang().trim(),
+                request.kondisi() == null || request.kondisi().isBlank() ? "Baik" : request.kondisi(),
+                request.jumlah() == null ? 1 : Math.max(request.jumlah(), 1));
         kamar.tambahFasilitas(fasilitas);
-        return ResponseEntity.ok(kamar);
+        return ResponseEntity.ok(kosService.tambahKamar(kamar));
     }
 }

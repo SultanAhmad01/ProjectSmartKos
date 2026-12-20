@@ -1,6 +1,7 @@
 package com.smartkos.service;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import com.smartkos.entity.*;
 
@@ -9,7 +10,7 @@ public class LaporanKeuangan {
     private double totalPemasukan;
     private double totalTunggakan;
     private int jumlahKamarTerisi;
-    private ArrayList<Tagihan> riwayatTagihan;
+    private List<Tagihan> riwayatTagihan;
 
     public LaporanKeuangan(String periodeBulan) {
         this.periodeBulan = periodeBulan;
@@ -19,7 +20,7 @@ public class LaporanKeuangan {
         this.riwayatTagihan = new ArrayList<>();
     }
 
-    public void hitungRekapBulanan(ArrayList<Tagihan> listTagihan, ArrayList<Kamar> listKamar) {
+    public void hitungRekapBulanan(List<Tagihan> listTagihan, List<Kamar> listKamar) {
         this.totalPemasukan = 0.0;
         this.totalTunggakan = 0.0;
         this.jumlahKamarTerisi = 0;

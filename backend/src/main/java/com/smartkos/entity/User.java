@@ -1,12 +1,34 @@
 package com.smartkos.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonProperty;
+import jakarta.persistence.*;
 
+@Entity
+@Table(name = "users")
+@Inheritance(strategy = InheritanceType.JOINED)
+@DiscriminatorColumn(name = "role", discriminatorType = DiscriminatorType.STRING, length = 20)
 public abstract class User {
-    private String idUser, nama, noHp, username, password;
+    @Id
+    @Column(name = "id_user", length = 40)
+    private String idUser;
 
-    public User(String idUser, String nama, String noHp, String username, String password) {
+    @Column(nullable = false, length = 120)
+    private String nama;
+
+    @Column(name = "no_hp", nullable = false, length = 30)
+    private String noHp;
+
+    @Column(nullable = false, unique = true, length = 60)
+    private String username;
+
+    @JsonIgnore
+    @Column(nullable = false, length = 100)
+    private String password;
+
+    protected User() {
+    }
+
+    protected User(String idUser, String nama, String noHp, String username, String password) {
         setIDUser(idUser);
         setNama(nama);
         setNoHp(noHp);
@@ -15,99 +37,73 @@ public abstract class User {
     }
 
     public boolean login(String user, String pass) {
-        if (this.username == null || this.password == null || user == null || pass == null) {
-            return false;
-        }
-        return this.username.equals(user) && this.password.equals(pass);
+        return username != null && password != null
+                && username.equals(user) && password.equals(pass);
     }
 
-    /*
-     * Getter
-     */
-    @JsonProperty("idUser")
     public String getIDUser() {
-        return this.idUser;
+        return idUser;
     }
 
-    @JsonIgnore
     public String getNama() {
-        return this.nama;
+        return nama;
     }
 
     public String getNoHp() {
-        return this.noHp;
+        return noHp;
     }
 
     public String getUsername() {
-        return this.username;
+        return username;
     }
 
+    @JsonIgnore
     public String getPassword() {
-        return this.password;
+        return password;
     }
 
-    // Helper Getter
     public String getRole() {
-        return (this instanceof PemilikKos) ? "PEMILIK" : "PENGHUNI";
+        return this instanceof PemilikKos ? "PEMILIK" : "PENGHUNI";
     }
 
-
-    /*
-     * Setter
-     */
     public void setIDUser(String idUser) {
         if (idUser == null || idUser.isBlank()) {
-            throw new IllegalArgumentException("Nomor Induk Pengguna tidak boleh kosong!");
+            throw new IllegalArgumentException("ID pengguna tidak boleh kosong.");
         }
         this.idUser = idUser;
     }
 
     public void setNama(String nama) {
         if (nama == null || nama.isBlank()) {
-            throw new IllegalArgumentException("Nama tidak boleh kosong!");
+            throw new IllegalArgumentException("Nama tidak boleh kosong.");
         }
         this.nama = nama;
     }
 
     public void setNoHp(String noHp) {
         if (noHp == null || noHp.isBlank()) {
-            throw new IllegalArgumentException("Nomor Telepon tidak boleh kosong!");
+            throw new IllegalArgumentException("Nomor telepon tidak boleh kosong.");
         }
         this.noHp = noHp;
     }
 
     public void setUsername(String username) {
         if (username == null || username.isBlank()) {
-            throw new IllegalArgumentException("Username tidak boleh kosong!");
+            throw new IllegalArgumentException("Username tidak boleh kosong.");
         }
         this.username = username;
     }
 
     public void setPassword(String password) {
-        if (password == null || password.isEmpty()) {
-            throw new IllegalArgumentException("Password tidak boleh kosong!");
+        if (password == null || password.isBlank()) {
+            throw new IllegalArgumentException("Password tidak boleh kosong.");
         }
         this.password = password;
     }
 
-    /*
-     * Metode Lain (Untuk Di @Override)
-     */
-    // Dengan pembatasan karakter:
-    // Di sisi kiri dengan format "%-[jumlah]s"
-    // Di sisi kanan setelah titik dua yang karakter dibatasi dengan masing masing
-    // menggunakan "%.[batas]s"/dot
     public String getInfoProfil() {
-        return String.format(
-                "%-16s: %.50s\n" +
-                        "%-16s: %.100s\n" +
-                        "%-16s: %.16s\n" +
-                        "%-16s: %.50s",
-
-                "ID User", this.idUser,
-                "Nama", this.nama,
-                "No. HP", this.noHp,
-                "Username", this.username);
+        return "ID User: " + idUser + "\nNama: " + nama
+                + "\nNo. HP: " + noHp + "\nUsername: " + username;
     }
 
     public abstract void tampilkanMenu();

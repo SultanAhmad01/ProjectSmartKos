@@ -3,26 +3,35 @@ const API_BASE_URL =
 
 export async function apiFetch(endpoint, options = {}) {
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+    ...options,
     headers: {
       "Content-Type": "application/json",
       ...options.headers,
     },
-    ...options,
   });
 
-  if (!response.ok) {
-    let errorMessage = `Request failed with status ${response.status}`;
+  const responseText = await response.text();
+  let responseData = null;
+
+  if (responseText) {
     try {
-      const errorJson = await response.json();
-      if (errorJson.error) errorMessage = errorJson.error;
+      responseData = JSON.parse(responseText);
     } catch {
-      const errorText = await response.text();
-      if (errorText) errorMessage = errorText;
+      responseData = responseText;
     }
-    throw new Error(errorMessage);
   }
 
-  return response.json();
+  if (!response.ok) {
+    const message =
+      responseData && typeof responseData === "object" && responseData.error
+        ? responseData.error
+        : typeof responseData === "string" && responseData
+          ? responseData
+          : `Request failed with status ${response.status}`;
+    throw new Error(message);
+  }
+
+  return responseData;
 }
 
 const buildKamarQuery = ({ tipe = "", vipKapasitas = [] } = {}) => {
@@ -57,6 +66,20 @@ export const tambahFasilitasKamar = (nomorKamar, payload) =>
     method: "POST",
     body: JSON.stringify(payload),
   });
+
+// Fasilitas CRUD
+export const getAllFasilitas = () => apiFetch("/fasilitas");
+export const getFasilitasByKode = (kode) =>
+  apiFetch(`/fasilitas/${encodeURIComponent(kode)}`);
+export const tambahFasilitas = (payload) =>
+  apiFetch("/fasilitas", { method: "POST", body: JSON.stringify(payload) });
+export const updateFasilitas = (kode, payload) =>
+  apiFetch(`/fasilitas/${encodeURIComponent(kode)}`, {
+    method: "PUT",
+    body: JSON.stringify(payload),
+  });
+export const hapusFasilitas = (kode) =>
+  apiFetch(`/fasilitas/${encodeURIComponent(kode)}`, { method: "DELETE" });
 
 // Kontrak Sewa
 export const getAllKontrak = () => apiFetch("/kontrak");
@@ -103,3 +126,10 @@ export const getLaporan = (periode = "Desember 2026", status = "") => {
   if (status) params.append("status", status);
   return apiFetch(`/laporan?${params.toString()}`);
 };
+
+// Riwayat transaksi dan invoice
+export const getAllTransaksi = () => apiFetch("/pembayaran");
+export const getTransaksiPenghuni = (nik) =>
+  apiFetch(`/pembayaran/penghuni/${encodeURIComponent(nik)}`);
+export const getTransaksiById = (idTransaksi) =>
+  apiFetch(`/pembayaran/${encodeURIComponent(idTransaksi)}`);

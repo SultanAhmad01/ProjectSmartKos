@@ -1,195 +1,173 @@
 package com.smartkos.service;
 
-import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.smartkos.entity.*;
+import com.smartkos.repository.*;
 
-@Service 
+@Service
 public class KosService {
-    private ArrayList<User> listUser;
-    private ArrayList<Kamar> listKamar;
-    private ArrayList<KontrakSewa> listKontrak;
-    private ArrayList<Tagihan> listTagihan;
-    private ArrayList<Keluhan> listKeluhan;
+    private final UserRepository userRepository;
+    private final PenghuniKosRepository penghuniRepository;
+    private final PemilikKosRepository pemilikRepository;
+    private final KamarRepository kamarRepository;
+    private final KontrakSewaRepository kontrakRepository;
+    private final TagihanRepository tagihanRepository;
+    private final KeluhanRepository keluhanRepository;
+    private final TransaksiPembayaranRepository transaksiRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public KosService() {
-        this.listUser = new ArrayList<>();
-        this.listKamar = new ArrayList<>();
-        this.listKontrak = new ArrayList<>();
-        this.listTagihan = new ArrayList<>();
-        this.listKeluhan = new ArrayList<>();
+    public KosService(
+            UserRepository userRepository,
+            PenghuniKosRepository penghuniRepository,
+            PemilikKosRepository pemilikRepository,
+            KamarRepository kamarRepository,
+            KontrakSewaRepository kontrakRepository,
+            TagihanRepository tagihanRepository,
+            KeluhanRepository keluhanRepository,
+            TransaksiPembayaranRepository transaksiRepository,
+            PasswordEncoder passwordEncoder) {
+        this.userRepository = userRepository;
+        this.penghuniRepository = penghuniRepository;
+        this.pemilikRepository = pemilikRepository;
+        this.kamarRepository = kamarRepository;
+        this.kontrakRepository = kontrakRepository;
+        this.tagihanRepository = tagihanRepository;
+        this.keluhanRepository = keluhanRepository;
+        this.transaksiRepository = transaksiRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
-    public void tambahUser(User user) {
-        if (user != null) {
-            listUser.add(user);
-        }
+    public List<User> getListUser() {
+        return userRepository.findAll();
     }
 
     public User autentikasi(String username, String password) {
-        for (User user : listUser) {
-            if (user.login(username, password)) {
-                return user;
-            }
-        }
-        return null;
+        if (username == null || password == null) return null;
+        return userRepository.findByUsername(username.trim())
+                .filter(user -> passwordEncoder.matches(password, user.getPassword()))
+                .orElse(null);
     }
 
-    public void tambahKamar(Kamar kamar) {
-        if (kamar != null) {
-            listKamar.add(kamar);
-        }
+    public void tambahUser(User user) {
+        if (user != null) userRepository.save(user);
     }
 
-    public ArrayList<Kamar> cariKamarKosong() {
-        ArrayList<Kamar> kamarTersedia = new ArrayList<>();
-        for (Kamar kamar : listKamar) {
-            if (!kamar.isStatusTerisi()) {
-                kamarTersedia.add(kamar);
-            }
-        }
-        return kamarTersedia;
+    public List<Kamar> getListKamar() {
+        return kamarRepository.findAll();
+    }
+
+    public List<Kamar> cariKamarKosong() {
+        return kamarRepository.findByStatusTerisiFalse();
     }
 
     public Kamar cariKamarByNomor(String nomorKamar) {
-        for (Kamar kamar : listKamar) {
-            if (kamar.getNomorKamar().equalsIgnoreCase(nomorKamar)) {
-                return kamar;
-            }
-        }
-        return null;
+        return kamarRepository.findById(nomorKamar).orElse(null);
     }
 
-    public KontrakSewa buatKontrakBaru(String idKontrak, PenghuniKos penghuni, Kamar kamar, String tanggalMulai,
-            int durasiBulan) {
-        if (penghuni == null || kamar == null || kamar.isStatusTerisi()) {
-            return null;
-        }
-        KontrakSewa kontrakBaru = new KontrakSewa(idKontrak, penghuni, kamar, tanggalMulai, durasiBulan, true);
+    public Kamar tambahKamar(Kamar kamar) {
+        return kamarRepository.save(kamar);
+    }
+
+    public List<KontrakSewa> getListKontrak() {
+        return kontrakRepository.findAll();
+    }
+
+    public KontrakSewa cariKontrakById(String id) {
+        return kontrakRepository.findById(id).orElse(null);
+    }
+
+    @Transactional
+    public KontrakSewa buatKontrakBaru(String idKontrak, PenghuniKos penghuni,
+            Kamar kamar, String tanggalMulai, int durasiBulan) {
+        if (penghuni == null || kamar == null || kamar.isStatusTerisi()) return null;
+
         kamar.setStatusTerisi(true);
-        listKontrak.add(kontrakBaru);
-        return kontrakBaru;
+        kamarRepository.save(kamar);
+
+        KontrakSewa kontrak = new KontrakSewa(
+                idKontrak, penghuni, kamar, tanggalMulai, durasiBulan, true);
+        return kontrakRepository.save(kontrak);
     }
 
-    public void tambahTagihan(Tagihan tagihan) {
-        if (tagihan != null) {
-            listTagihan.add(tagihan);
-        }
+    public void simpanKontrak(KontrakSewa kontrak) {
+        kontrakRepository.save(kontrak);
     }
 
-    public void tambahKeluhan(Keluhan keluhan) {
-        if (keluhan != null) {
-            listKeluhan.add(keluhan);
-        }
+    public List<Tagihan> getListTagihan() {
+        return tagihanRepository.findAll();
     }
 
-    public ArrayList<User> getListUser() {
-        return listUser;
+    public List<Tagihan> cariTagihanByNik(String nik) {
+        return tagihanRepository.findByPenghuni_Nik(nik);
     }
 
-    public void setListUser(ArrayList<User> listUser) {
-        this.listUser = listUser;
+    public List<Tagihan> cariTagihanBelumLunasByNik(String nik) {
+        return tagihanRepository.findByStatusLunasFalseAndPenghuni_Nik(nik);
     }
 
-    public ArrayList<Kamar> getListKamar() {
-        return listKamar;
+    public Tagihan cariTagihanById(String id) {
+        return tagihanRepository.findById(id).orElse(null);
     }
 
-    public void setListKamar(ArrayList<Kamar> listKamar) {
-        this.listKamar = listKamar;
+    public Tagihan tambahTagihan(Tagihan tagihan) {
+        return tagihanRepository.save(tagihan);
     }
 
-    public ArrayList<KontrakSewa> getListKontrak() {
-        return listKontrak;
+    public Tagihan simpanTagihan(Tagihan tagihan) {
+        return tagihanRepository.save(tagihan);
     }
 
-    public void setListKontrak(ArrayList<KontrakSewa> listKontrak) {
-        this.listKontrak = listKontrak;
+    public List<Keluhan> getListKeluhan() {
+        return keluhanRepository.findAll();
     }
 
-    public ArrayList<Tagihan> getListTagihan() {
-        return listTagihan;
+    public Keluhan cariKeluhanById(String id) {
+        return keluhanRepository.findById(id).orElse(null);
     }
 
-    public ArrayList<Tagihan> cariTagihanBelumLunasByNik(String nik) {
-    ArrayList<Tagihan> hasil = new ArrayList<>();
-    for (Tagihan t : listTagihan) {
-        if (!t.isStatusLunas() && t.getNikPenghuni() != null && t.getNikPenghuni().equals(nik)) {
-            hasil.add(t);
-        }
-    }
-    return hasil;
-}
-    public void setListTagihan(ArrayList<Tagihan> listTagihan) {
-        this.listTagihan = listTagihan;
+    public Keluhan tambahKeluhan(Keluhan keluhan) {
+        return keluhanRepository.save(keluhan);
     }
 
-    public ArrayList<Keluhan> getListKeluhan() {
-        return listKeluhan;
+    public Keluhan simpanKeluhan(Keluhan keluhan) {
+        return keluhanRepository.save(keluhan);
     }
 
-    public void setListKeluhan(ArrayList<Keluhan> listKeluhan) {
-        this.listKeluhan = listKeluhan;
+    public void hapusKeluhan(Keluhan keluhan) {
+        keluhanRepository.delete(keluhan);
     }
 
+    public List<TransaksiPembayaran> getListTransaksi() {
+        return transaksiRepository.findAll();
+    }
 
-    private ArrayList<TransaksiPembayaran> listTransaksi = new ArrayList<>();
+    public List<TransaksiPembayaran> getTransaksiPenghuni(String nik) {
+        return transaksiRepository.findByTagihan_Penghuni_NikOrderByTanggalBayarDesc(nik);
+    }
 
-    // Helper Methods
-    public PemilikKos getPemilikKos() {
-        for (User user : listUser) {
-            if (user instanceof PemilikKos pemilik) {
-                return pemilik;
-            }
-        }
-        return null;
+    public TransaksiPembayaran cariTransaksiById(String id) {
+        return transaksiRepository.findById(id).orElse(null);
+    }
+
+    public TransaksiPembayaran tambahTransaksi(TransaksiPembayaran transaksi) {
+        return transaksiRepository.save(transaksi);
     }
 
     public PenghuniKos cariPenghuniByNik(String nik) {
-        for (User user : listUser) {
-            if (user instanceof PenghuniKos penghuni && penghuni.getNik().equals(nik)) {
-                return penghuni;
-            }
-        }
-        return null;
+        return penghuniRepository.findByNik(nik).orElse(null);
     }
 
-    public KontrakSewa cariKontrakById(String idKontrak) {
-        for (KontrakSewa kontrak : listKontrak) {
-            if (kontrak.getIdKontrak().equalsIgnoreCase(idKontrak)) {
-                return kontrak;
-            }
-        }
-        return null;
+    public PemilikKos getPemilikKos() {
+        return pemilikRepository.findAll().stream().findFirst().orElse(null);
     }
 
-    public Tagihan cariTagihanById(String idTagihan) {
-        for (Tagihan tagihan : listTagihan) {
-            if (tagihan.getIdTagihan().equalsIgnoreCase(idTagihan)) {
-                return tagihan;
-            }
-        }
-        return null;
-    }
-
-    public Keluhan cariKeluhanById(String idKeluhan) {
-        for (Keluhan keluhan : listKeluhan) {
-            if (keluhan.getIdKeluhan().equalsIgnoreCase(idKeluhan)) {
-                return keluhan;
-            }
-        }
-        return null;
-    }
-
-    public void tambahTransaksi(TransaksiPembayaran transaksi) {
-        if (transaksi != null) {
-            listTransaksi.add(transaksi);
-        }
-    }
-
-    public ArrayList<TransaksiPembayaran> getListTransaksi() {
-        return listTransaksi;
+    public Optional<PenghuniKos> getPenghuni(String id) {
+        return penghuniRepository.findById(id);
     }
 }

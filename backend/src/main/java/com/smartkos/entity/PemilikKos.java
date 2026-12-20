@@ -1,106 +1,58 @@
 package com.smartkos.entity;
 
-public class PemilikKos extends User {
-    private String namaKos, alamatKos, rekeningTujuan;
+import jakarta.persistence.*;
 
-    public PemilikKos(
-            String idUser, String nama, String noHp, String username, String password,
+@Entity
+@Table(name = "pemilik_kos")
+@DiscriminatorValue("PEMILIK")
+@PrimaryKeyJoinColumn(name = "id_user")
+public class PemilikKos extends User {
+    @Column(name = "nama_kos", nullable = false, length = 120)
+    private String namaKos;
+
+    @Column(name = "alamat_kos", nullable = false, length = 255)
+    private String alamatKos;
+
+    @Column(name = "rekening_tujuan", nullable = false, length = 80)
+    private String rekeningTujuan;
+
+    protected PemilikKos() {
+    }
+
+    public PemilikKos(String idUser, String nama, String noHp, String username, String password,
             String namaKos, String alamatKos, String rekeningTujuan) {
         super(idUser, nama, noHp, username, password);
-        setNamaKos(namaKos);
-        setAlamatKos(alamatKos);
-        setRekeningTujuan(rekeningTujuan);
-    }
-
-    /*
-     * Getter
-     */
-    public String getNamaKos() {
-        return this.namaKos;
-    }
-
-    public String getAlamatKos() {
-        return this.alamatKos;
-    }
-
-    public String getRekeningTujuan() {
-        return this.rekeningTujuan;
-    }
-
-    /*
-     * Setter
-     */
-    public void setNamaKos(String namaKos) {
-        if (namaKos == null || namaKos.isBlank()) {
-            throw new IllegalArgumentException("Nama Kos tidak boleh kosong!");
-        }
         this.namaKos = namaKos;
-    }
-
-    public void setAlamatKos(String alamatKos) {
-        if (alamatKos == null || alamatKos.isBlank()) {
-            throw new IllegalArgumentException("Alamat Kos tidak boleh kosong!");
-        }
         this.alamatKos = alamatKos;
-    }
-
-    public void setRekeningTujuan(String rekeningTujuan) {
-        if (rekeningTujuan == null || rekeningTujuan.isBlank()) {
-            throw new IllegalArgumentException("Rekening Tujuan tidak boleh kosong!");
-        }
         this.rekeningTujuan = rekeningTujuan;
     }
 
-    /*
-     * Metode Lain (Sudah Override)
-     */
+    public String getNamaKos() { return namaKos; }
+    public String getAlamatKos() { return alamatKos; }
+    public String getRekeningTujuan() { return rekeningTujuan; }
+
+    public void setNamaKos(String namaKos) { this.namaKos = namaKos; }
+    public void setAlamatKos(String alamatKos) { this.alamatKos = alamatKos; }
+    public void setRekeningTujuan(String rekeningTujuan) { this.rekeningTujuan = rekeningTujuan; }
+
     @Override
     public String getInfoProfil() {
-        return super.getInfoProfil() + "\n" +
-                String.format(
-                        "%-16s: %.100s\n" +
-                                "%-16s: %.100s\n" +
-                                "%-16s: %.20s",
-
-                        "Nama Kos", this.namaKos,
-                        "Alamat Kos", this.alamatKos,
-                        "Rekening Tujuan", this.rekeningTujuan);
+        return super.getInfoProfil() + "\nNama Kos: " + namaKos
+                + "\nAlamat Kos: " + alamatKos
+                + "\nRekening Tujuan: " + rekeningTujuan;
     }
 
     @Override
     public void tampilkanMenu() {
-        System.out.println("==========================================");
-        System.out.println("           DASHBOARD PEMILIK KOS          ");
-        System.out.println("     " + this.namaKos + " (" + getNama() + ")");
-        System.out.println("==========================================");
-        System.out.println("1. Lihat Profil Pemilik");
-        System.out.println("2. Cek Daftar Kamar & Status Hunian");
-        System.out.println("3. Validasi Pembayaran Penghuni");
-        System.out.println("4. Lihat & Update Keluhan Penghuni");
-        System.out.println("5. Cetak Laporan Keuangan");
-        System.out.println("0. Logout");
-        System.out.println("==========================================");
+        System.out.println("Dashboard Pemilik Kos - " + namaKos);
     }
 
-    /*
-     * Metode Lain (Hanya Untuk "PemilikKos"!)
-     */
     public void validasiPembayaran() {
-        System.out.println("[--VALIDASI--] Pemilik Kos: " + getNama()
-                + " akan/sedang memverifikasi transfer ke rekening: " + this.rekeningTujuan);
+        System.out.println("Pemilik memeriksa pembayaran ke rekening " + rekeningTujuan);
     }
 
-    // menggunakan objek dari "tagihan" (Overloading)
     public void validasiPembayaran(Tagihan tagihan) {
-        if (tagihan == null) {
-            throw new IllegalArgumentException("Data Tagihan tidak dapat ditemukan!");
-        }
-        if (tagihan.isStatusLunas()) {
-            System.out.println("[--INFO--] Tagihan: " + tagihan.getIdTagihan() + " sudah LUNAS terbayarkan");
-        } else {
-            tagihan.setStatusLunas(true);
-            System.out.println("[--SUKSES--] Tagihan: " + tagihan.getIdTagihan() + " (" + tagihan.getBulanTagihan()
-                    + ") Berhasil LUNAS dibayarkan ke rekening: " + this.rekeningTujuan);
-        }
+        if (tagihan == null) throw new IllegalArgumentException("Tagihan tidak ditemukan.");
+        tagihan.setStatusLunas(true);
     }
 }

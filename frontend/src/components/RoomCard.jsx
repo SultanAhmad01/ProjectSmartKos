@@ -35,8 +35,8 @@ export default function RoomCard({ kamar, actionSlot }) {
       {kamar.daftarFasilitas?.length > 0 && (
         <div className="sk-tags">
           {kamar.daftarFasilitas.map((fas, idx) => (
-            <span key={idx} className="sk-tag">
-              {fas}
+            <span key={fas.kodeFasilitas || idx} className="sk-tag">
+              {typeof fas === "string" ? fas : `${fas.namaBarang}${fas.jumlah > 1 ? ` (${fas.jumlah})` : ""}`}
             </span>
           ))}
         </div>

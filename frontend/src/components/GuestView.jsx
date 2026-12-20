@@ -3,13 +3,6 @@ import { getKamarKosong, loginUser } from "../api/api";
 import RoomCard from "./RoomCard";
 import RoomFilterBar from "./RoomFilterBar";
 
-const DEMO_ACCOUNTS = [
-  ["Pemilik (admin)", "admin", "admin123"],
-  ["Rizky", "rizky", "rizky123"],
-  ["Nadia", "nadia", "nadia123"],
-  ["Dimas", "dimas", "dimas123"],
-];
-
 export default function GuestView({ onLoginSuccess, showNotice }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -87,26 +80,9 @@ export default function GuestView({ onLoginSuccess, showNotice }) {
           </button>
         </form>
 
-        <div className="sk-demo-box">
-          <small className="sk-muted">
-            <strong>Akun Demo (klik untuk isi cepat):</strong>
-          </small>
-          <div className="sk-demo-btns">
-            {DEMO_ACCOUNTS.map(([label, u, p]) => (
-              <button
-                key={u}
-                type="button"
-                className="sk-btn-outline"
-                onClick={() => {
-                  setUsername(u);
-                  setPassword(p);
-                }}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </div>
+        <p className="sk-login-note">
+          Masuk menggunakan akun yang sudah terdaftar pada database SmartKos.
+        </p>
       </section>
 
       <section className="sk-card">
