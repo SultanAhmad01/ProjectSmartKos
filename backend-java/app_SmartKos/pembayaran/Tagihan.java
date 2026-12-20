@@ -2,6 +2,7 @@ package app_SmartKos.pembayaran;
 
 public class Tagihan {
     private String idTagihan;
+    private String nikPenghuni;
     private String bulanTagihan;
     private double nominal;
     private double denda;
@@ -10,8 +11,10 @@ public class Tagihan {
     public Tagihan() {
     }
 
-    public Tagihan(String idTagihan, String bulanTagihan, double nominal, double denda, boolean statusLunas) {
+    public Tagihan(String idTagihan, String nikPenghuni, String bulanTagihan, double nominal, double denda,
+            boolean statusLunas) {
         this.idTagihan = idTagihan;
+        this.nikPenghuni = nikPenghuni;
         this.bulanTagihan = bulanTagihan;
         this.nominal = nominal;
         this.denda = denda;
@@ -36,6 +39,14 @@ public class Tagihan {
 
     public void setIdTagihan(String idTagihan) {
         this.idTagihan = idTagihan;
+    }
+
+    public String getNikPenghuni() {
+        return nikPenghuni;
+    }
+
+    public void setNikPenghuni(String nikPenghuni) {
+        this.nikPenghuni = nikPenghuni;
     }
 
     public String getBulanTagihan() {

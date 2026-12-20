@@ -73,7 +73,7 @@ public class PemilikKos extends User {
     public void tampilkanMenu() {
         System.out.println("==========================================");
         System.out.println("           DASHBOARD PEMILIK KOS          ");
-        System.out.println("  " + this.namaKos + " (" + getNama() + ")");
+        System.out.println("     " + this.namaKos + " (" + getNama() + ")");
         System.out.println("==========================================");
         System.out.println("1. Lihat Profil Pemilik");
         System.out.println("2. Cek Daftar Kamar & Status Hunian");

@@ -17,6 +17,7 @@ public class PenghuniKos extends User {
     /*
      * Getter
      */
+
     public String getNik() {
         return this.nik;
     }
@@ -67,7 +68,7 @@ public class PenghuniKos extends User {
                 String.format(
                         "%-16s: %.20s\n" +
                                 "%-16s: %.100s\n" +
-                                "%-16s: %.20s",
+                                "%-16s: %.30s",
 
                         "NIK", this.nik,
                         "Pekerjaan", this.pekerjaan,
@@ -94,7 +95,7 @@ public class PenghuniKos extends User {
      */
     public void ajukanKeluhan() {
         System.out.println("[--KELUHAN--] Penghuni Kos: " + getNama() + " (ID: " + getIDUser()
-                + ") mengajukan laporan kerusakan fasilitas.");
+                + ") mengajukan laporan keluhan fasilitas.");
     }
 
     // menggunakan objek dari "keluhan" (Overloading)
@@ -107,4 +108,5 @@ public class PenghuniKos extends User {
                 + " Berhasil DIBUAT oleh " + getNama());
         return keluhanBaru;
     }
+
 }

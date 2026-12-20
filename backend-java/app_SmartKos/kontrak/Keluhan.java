@@ -37,7 +37,7 @@ public class Keluhan {
                 "\nPelapor         : " + pelapor.getNik() +
                 "\nNomor Kamar     : " + nomorKamar +
                 "\nDeskripsi       : " + deskripsi +
-                "\nStatus Perbaikan: " + statusPerbaikan;
+                "\nStatus Perbaikan: " + statusPerbaikan + "\n";
     }
 
     // Getter dan Setter

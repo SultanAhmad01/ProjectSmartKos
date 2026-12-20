@@ -112,6 +112,15 @@ public class KosService {
         return listTagihan;
     }
 
+    public ArrayList<Tagihan> cariTagihanBelumLunasByNik(String nik) {
+    ArrayList<Tagihan> hasil = new ArrayList<>();
+    for (Tagihan t : listTagihan) {
+        if (!t.isStatusLunas() && t.getNikPenghuni() != null && t.getNikPenghuni().equals(nik)) {
+            hasil.add(t);
+        }
+    }
+    return hasil;
+}
     public void setListTagihan(ArrayList<Tagihan> listTagihan) {
         this.listTagihan = listTagihan;
     }

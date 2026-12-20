@@ -48,7 +48,7 @@ public class Main {
 
     private static void prosesLogin() {
         System.out.print("\nUsername : ");
-        String username = scanner.nextLine();
+        String username = scanner.nextLine().trim();
         System.out.print("Password : ");
         String password = scanner.nextLine();
 
@@ -59,7 +59,6 @@ public class Main {
         }
 
         System.out.println("\nSelamat datang, " + userLogin.getNama() + "!");
-        userLogin.tampilkanMenu();
 
         if (userLogin instanceof PemilikKos) {
             menuPemilik((PemilikKos) userLogin);
@@ -85,54 +84,140 @@ public class Main {
     public static void menuPemilik(PemilikKos pemilik) {
         boolean aktif = true;
         while (aktif) {
-            System.out.println("\n--- MENU PEMILIK KOS (" + pemilik.getNamaKos() + ") ---");
-            System.out.println("1. Lihat Semua Kamar & Status");
-            System.out.println("2. Lihat Laporan Keuangan (Ringkas)");
-            System.out.println("3. Lihat Laporan Tagihan (Filter Status)");
-            System.out.println("4. Lihat & Update Status Keluhan");
-            System.out.println("0. Logout");
+            System.out.println();
+            pemilik.tampilkanMenu();
             System.out.print("Pilih menu: ");
-            String pilih = scanner.nextLine();
 
-            switch (pilih) {
-                case "1":
-                    for (Kamar k : kosService.getListKamar()) {
-                        String status = k.isStatusTerisi() ? "Terisi" : "Kosong";
-                        String tipe = (k instanceof KamarVIP) ? "VIP" : "Reguler";
-                        System.out.printf("Kamar %s (%s) - %s | Harga: Rp %,.2f%n",
-                                k.getNomorKamar(), tipe, status, k.hitungTotalHargaSewa());
-                    }
+            switch (scanner.nextLine().trim()) {
+                case "1": // Lihat Profil Pemilik
+                    System.out.println("\n--- PROFIL PEMILIK KOS ---");
+                    System.out.println(pemilik.getInfoProfil());
                     break;
-                case "2":
-                    laporan.hitungRekapBulanan(kosService.getListTagihan(), kosService.getListKamar());
-                    System.out.println(laporan.cetakLaporanRingkas());
-                    break;
-                case "3":
-                    laporan.hitungRekapBulanan(kosService.getListTagihan(), kosService.getListKamar());
-                    System.out.print("Masukkan filter status (LUNAS / BELUM LUNAS): ");
-                    String filter = scanner.nextLine();
-                    System.out.println(laporan.cetakLaporanRingkas(filter));
-                    break;
-                case "4":
-                    for (Keluhan klh : kosService.getListKeluhan()) {
-                        System.out.println(klh.getRingkasanKeluhan());
-                    }
-                    if (!kosService.getListKeluhan().isEmpty()) {
-                        System.out.print("Masukkan ID Keluhan untuk diselesaikan (atau Enter untuk batal): ");
-                        String idKlh = scanner.nextLine();
-                        for (Keluhan klh : kosService.getListKeluhan()) {
-                            if (klh.getIdKeluhan().equalsIgnoreCase(idKlh)) {
-                                klh.updateStatus("Selesai Diperbaiki");
-                                System.out.println("Status keluhan berhasil diperbarui!");
-                            }
+
+                case "2": // Cek Daftar Kamar & Status Hunian
+                    System.out.println("\n--- DAFTAR SEMUA KAMAR ---");
+                    if (kosService.getListKamar().isEmpty()) {
+                        System.out.println("Belum ada data kamar.");
+                    } else {
+                        for (Kamar k : kosService.getListKamar()) {
+                            String status = k.isStatusTerisi() ? "Terisi" : "Kosong";
+                            String tipe = (k instanceof KamarVIP) ? "VIP" : "Reguler";
+                            System.out.printf("Kamar %s (%s) - %s | Harga: Rp %,.2f%n",
+                                    k.getNomorKamar(), tipe, status, k.hitungTotalHargaSewa());
                         }
                     }
                     break;
+
+                case "3": // Validasi Pembayaran Penghuni
+                    System.out.println("\n--- DAFTAR TAGIHAN PENGHUNI ---");
+                    if (kosService.getListTagihan().isEmpty()) {
+                        System.out.println("Belum ada data tagihan.");
+                        break;
+                    }
+
+                    // Menampilkan ID Tagihan, NIK Penghuni, Bulan, Total, dan Status
+                    System.out.printf("%-12s %-18s %-15s %-18s %-12s%n",
+                            "ID Tagihan", "NIK Penghuni", "Bulan", "Total Tagihan", "Status");
+                    for (Tagihan tgh : kosService.getListTagihan()) {
+                        String nikText = (tgh.getNikPenghuni() != null) ? tgh.getNikPenghuni() : "-";
+                        String statusText = tgh.isStatusLunas() ? "LUNAS" : "BELUM LUNAS";
+                        System.out.printf("%-12s %-18s %-15s Rp %,-15.2f %-12s%n",
+                                tgh.getIdTagihan(), nikText, tgh.getBulanTagihan(),
+                                tgh.hitungTotal(), statusText);
+                    }
+
+                    System.out.print("Masukkan ID Tagihan untuk divalidasi (atau Enter untuk batal): ");
+                    String pilihanBox3 = scanner.nextLine().trim();
+                    if (pilihanBox3.isEmpty()) {
+                        break;
+                    }
+
+                    Tagihan targetTagihan = null;
+                    for (Tagihan tgh : kosService.getListTagihan()) {
+                        if (tgh.getIdTagihan().equalsIgnoreCase(pilihanBox3)) {
+                            targetTagihan = tgh;
+                            break;
+                        }
+                    }
+
+                    if (targetTagihan != null) {
+                        pemilik.validasiPembayaran();
+                        try {
+                            pemilik.validasiPembayaran(targetTagihan);
+                        } catch (IllegalArgumentException e) {
+                            System.out.println("[!] " + e.getMessage());
+                        }
+                    } else {
+                        System.out.println("[!] ID Tagihan '" + pilihanBox3 + "' tidak ditemukan.");
+                    }
+                    break;
+
+                case "4": // Lihat & Update Keluhan Penghuni
+                    System.out.println("\n--- DAFTAR KELUHAN PENGHUNI ---");
+                    if (kosService.getListKeluhan().isEmpty()) {
+                        System.out.println("Belum ada keluhan masuk.");
+                        break;
+                    }
+
+                    for (Keluhan klh : kosService.getListKeluhan()) {
+                        System.out.println(klh.getRingkasanKeluhan());
+                    }
+
+                    System.out.print("Masukkan ID Keluhan untuk diselesaikan (atau Enter untuk batal): ");
+                    String idKlh = scanner.nextLine().trim();
+                    if (idKlh.isEmpty()) {
+                        break;
+                    }
+
+                    boolean keluhanDitemukan = false;
+                    for (Keluhan klh : kosService.getListKeluhan()) {
+                        if (klh.getIdKeluhan().equalsIgnoreCase(idKlh)) {
+                            klh.updateStatus("Selesai Diperbaiki");
+                            System.out.println("Status keluhan berhasil diperbarui!");
+                            keluhanDitemukan = true;
+                            break;
+                        }
+                    }
+                    if (!keluhanDitemukan) {
+                        System.out.println("[!] ID Keluhan '" + idKlh + "' tidak ditemukan.");
+                    }
+                    break;
+
+                case "5": // Cetak Laporan Keuangan
+                    System.out.println("\nPilihan Laporan:");
+                    System.out.println("1. Ringkas");
+                    System.out.println("2. Filter Status");
+                    System.out.print("Pilih jenis laporan (1 / 2): ");
+                    String pilihanBox5 = scanner.nextLine().trim();
+
+                    laporan.hitungRekapBulanan(kosService.getListTagihan(), kosService.getListKamar());
+
+                    if (pilihanBox5.equals("2")
+                            || pilihanBox5.equalsIgnoreCase("Filter Status")
+                            || pilihanBox5.equalsIgnoreCase("Filter")) {
+                        System.out.print("Masukkan filter status (LUNAS / BELUM LUNAS): ");
+                        String filter = scanner.nextLine().trim();
+                        if (filter.equalsIgnoreCase("LUNAS")) {
+                            System.out.println(laporan.cetakLaporanRingkas("LUNAS"));
+                        } else if (filter.equalsIgnoreCase("BELUM LUNAS") || filter.equalsIgnoreCase("BELUM")) {
+                            System.out.println(laporan.cetakLaporanRingkas("BELUM LUNAS"));
+                        } else {
+                            System.out.println("[!] Filter tidak dikenal. Gunakan LUNAS atau BELUM LUNAS.");
+                        }
+                    } else if (pilihanBox5.equals("1") || pilihanBox5.equalsIgnoreCase("Ringkas")) {
+                        System.out.println(laporan.cetakLaporanRingkas());
+                    } else {
+                        System.out.println("[!] Pilihan laporan tidak valid.");
+                    }
+                    break;
+
                 case "0":
+                    System.out.println("Berhasil logout dari akun Pemilik Kos.");
                     aktif = false;
                     break;
+
                 default:
-                    System.out.println("Pilihan tidak valid.");
+                    System.out.println("[!] Pilihan tidak valid.");
             }
         }
     }
@@ -140,30 +225,56 @@ public class Main {
     public static void menuPenghuni(PenghuniKos penghuni) {
         boolean aktif = true;
         while (aktif) {
-            System.out.println("\n--- MENU PENGHUNI KOS (" + penghuni.getNama() + ") ---");
-            System.out.println("1. Sewa Kamar Baru");
-            System.out.println("2. Bayar Tagihan Sewa");
-            System.out.println("3. Ajukan Keluhan Fasilitas");
-            System.out.println("0. Logout");
+            System.out.println();
+            penghuni.tampilkanMenu();
             System.out.print("Pilih menu: ");
-            String pilih = scanner.nextLine();
 
-            switch (pilih) {
-                case "1":
+            switch (scanner.nextLine().trim()) {
+                case "1": // Lihat Profil Penghuni
+                    System.out.println("\n--- PROFIL PENGHUNI KOS ---");
+                    System.out.println(penghuni.getInfoProfil());
+                    break;
+
+                case "2": // Cek Kamar Kosong & Ajukan Sewa
                     tampilkanKamarKosong();
-                    System.out.print("Masukkan Nomor Kamar yang ingin disewa: ");
-                    String noKamar = scanner.nextLine();
+                    if (kosService.cariKamarKosong().isEmpty()) {
+                        break;
+                    }
+
+                    System.out.print("Masukkan Nomor Kamar yang ingin disewa (atau Enter untuk batal): ");
+                    String noKamar = scanner.nextLine().trim();
+                    if (noKamar.isEmpty()) {
+                        break;
+                    }
+
                     Kamar kamarDipilih = kosService.cariKamarByNomor(noKamar);
                     if (kamarDipilih != null && !kamarDipilih.isStatusTerisi()) {
                         System.out.print("Durasi sewa (bulan): ");
-                        int durasi = Integer.parseInt(scanner.nextLine());
+                        int durasi;
+                        try {
+                            durasi = Integer.parseInt(scanner.nextLine().trim());
+                            if (durasi <= 0) {
+                                System.out.println("[!] Durasi sewa harus lebih dari 0 bulan.");
+                                break;
+                            }
+                        } catch (NumberFormatException e) {
+                            System.out.println("[!] Input durasi harus berupa angka bulat.");
+                            break;
+                        }
+
                         String idKontrak = "KTR-00" + (kosService.getListKontrak().size() + 1);
-                        KontrakSewa kontrak = kosService.buatKontrakBaru(idKontrak, penghuni, kamarDipilih,
-                                "2026-12-01", durasi);
+                        KontrakSewa kontrak = kosService.buatKontrakBaru(
+                                idKontrak, penghuni, kamarDipilih, "2026-12-01", durasi);
                         if (kontrak != null) {
                             String idTagihan = "TGH-00" + (kosService.getListTagihan().size() + 1);
-                            Tagihan tagihanBaru = new Tagihan(idTagihan, "Desember 2026",
-                                    kamarDipilih.hitungTotalHargaSewa(), 0.0, false);
+                            // Menggunakan konstruktor 6 parameter baru dengan penghuni.getNik()
+                            Tagihan tagihanBaru = new Tagihan(
+                                    idTagihan,
+                                    penghuni.getNik(),
+                                    "Desember 2026",
+                                    kamarDipilih.hitungTotalHargaSewa(),
+                                    0.0,
+                                    false);
                             kosService.tambahTagihan(tagihanBaru);
                             System.out.println(
                                     "Berhasil menyewa kamar " + noKamar + "! Tagihan " + idTagihan + " telah dibuat.");
@@ -172,54 +283,110 @@ public class Main {
                         System.out.println("[!] Kamar tidak ditemukan atau sudah terisi.");
                     }
                     break;
-                case "2":
-                    System.out.println("\n--- DAFTAR TAGIHAN BELUM LUNAS ---");
+
+                case "3": // Lihat & Bayar Tagihan Bulanan (khusus milik penghuni yang sedang login)
+                    System.out.println("\n--- DAFTAR TAGIHAN SAYA (BELUM LUNAS) ---");
+                    boolean adaBelumLunas = false;
                     for (Tagihan t : kosService.getListTagihan()) {
-                        if (!t.isStatusLunas()) {
+                        boolean milikPenghuni = t.getNikPenghuni() != null
+                                && t.getNikPenghuni().equals(penghuni.getNik());
+                        if (milikPenghuni && !t.isStatusLunas()) {
+                            adaBelumLunas = true;
                             System.out.printf("- %s (%s) | Total: Rp %,.2f%n",
                                     t.getIdTagihan(), t.getBulanTagihan(), t.hitungTotal());
                         }
                     }
-                    System.out.print("Masukkan ID Tagihan yang akan dibayar: ");
-                    String idTgh = scanner.nextLine();
+
+                    if (!adaBelumLunas) {
+                        System.out.println("Anda tidak memiliki tagihan yang belum lunas.");
+                        break;
+                    }
+
+                    System.out.print("Masukkan ID Tagihan yang akan dibayar (atau Enter untuk batal): ");
+                    String idTgh = scanner.nextLine().trim();
+                    if (idTgh.isEmpty()) {
+                        break;
+                    }
+
+                    boolean tagihanDitemukan = false;
                     for (Tagihan t : kosService.getListTagihan()) {
-                        if (t.getIdTagihan().equalsIgnoreCase(idTgh) && !t.isStatusLunas()) {
-                            System.out.print("Punya kode promo diskon? Masukkan nominal diskon (0 jika tidak ada): ");
-                            double diskon = Double.parseDouble(scanner.nextLine());
-                            double totalHarusBayar = (diskon > 0) ? t.hitungTotal(diskon) : t.hitungTotal();
-                            System.out.printf("Total yang harus dibayar: Rp %,.2f%n", totalHarusBayar);
+                        boolean milikPenghuni = t.getNikPenghuni() != null
+                                && t.getNikPenghuni().equals(penghuni.getNik());
+                        if (milikPenghuni && t.getIdTagihan().equalsIgnoreCase(idTgh) && !t.isStatusLunas()) {
+                            tagihanDitemukan = true;
+                            try {
+                                System.out
+                                        .print("Punya kode promo diskon? Masukkan nominal diskon (0 jika tidak ada): ");
+                                double diskon = Double.parseDouble(scanner.nextLine().trim());
+                                if (diskon < 0) {
+                                    System.out.println("[!] Nominal diskon tidak boleh negatif.");
+                                    break;
+                                }
+                                double totalHarusBayar = (diskon > 0) ? t.hitungTotal(diskon) : t.hitungTotal();
+                                System.out.printf("Total yang harus dibayar: Rp %,.2f%n", totalHarusBayar);
 
-                            System.out.print("Metode pembayaran (Transfer / Tunai): ");
-                            String metode = scanner.nextLine();
-                            System.out.print("Masukkan nominal pembayaran: ");
-                            double bayar = Double.parseDouble(scanner.nextLine());
+                                System.out.print("Metode pembayaran (Transfer / Tunai): ");
+                                String metode = scanner.nextLine().trim();
+                                System.out.print("Masukkan nominal pembayaran: ");
+                                double bayar = Double.parseDouble(scanner.nextLine().trim());
 
-                            TransaksiPembayaran trx = new TransaksiPembayaran(
-                                    "TRX-" + System.currentTimeMillis() % 10000, t, "2026-12-01", metode);
-                            if (trx.prosesBayar(bayar)) {
-                                System.out.println(trx.cetakStruk());
-                            } else {
-                                System.out.println("[!] Nominal pembayaran kurang dari total tagihan.");
+                                TransaksiPembayaran trx = new TransaksiPembayaran(
+                                        "TRX-" + (System.currentTimeMillis() % 10000), t, "2026-12-01", metode);
+                                if (trx.prosesBayar(bayar)) {
+                                    System.out.println(trx.cetakStruk());
+                                } else {
+                                    System.out.println("[!] Nominal pembayaran kurang dari total tagihan.");
+                                }
+                            } catch (NumberFormatException e) {
+                                System.out.println("[!] Nominal diskon dan pembayaran harus berupa angka.");
                             }
+                            break;
                         }
                     }
+                    if (!tagihanDitemukan) {
+                        System.out.println("[!] ID Tagihan tidak ditemukan, bukan milik Anda, atau sudah lunas.");
+                    }
                     break;
-                case "3":
+
+                case "4": // Ajukan Keluhan Fasilitas
                     System.out.print("Nomor Kamar Anda: ");
-                    String kmr = scanner.nextLine();
+                    String kmr = scanner.nextLine().trim();
                     System.out.print("Deskripsi Keluhan: ");
-                    String desc = scanner.nextLine();
+                    String desc = scanner.nextLine().trim();
                     String idKlh = "KLH-00" + (kosService.getListKeluhan().size() + 1);
-                    Keluhan keluhanBaru = new Keluhan(idKlh, penghuni, kmr, desc, "Menunggu Perbaikan");
-                    kosService.tambahKeluhan(keluhanBaru);
-                    penghuni.ajukanKeluhan();
-                    System.out.println("Keluhan berhasil dikirim dengan ID: " + idKlh);
+
+                    try {
+                        // Validasi & pembuatan objek Keluhan dilakukan dulu sebelum mencetak log
+                        Keluhan keluhanBaru = penghuni.ajukanKeluhan(idKlh, kmr, desc);
+                        penghuni.ajukanKeluhan();
+                        kosService.tambahKeluhan(keluhanBaru);
+                    } catch (IllegalArgumentException e) {
+                        System.out.println("[!] " + e.getMessage());
+                    }
                     break;
+
+                case "5": // Cek Status Keluhan Saya
+                    System.out.println("\n--- STATUS KELUHAN SAYA ---");
+                    boolean adaKeluhanSaya = false;
+                    for (Keluhan klh : kosService.getListKeluhan()) {
+                        if (klh.getPelapor() != null
+                                && klh.getPelapor().getIDUser().equals(penghuni.getIDUser())) {
+                            System.out.println(klh.getRingkasanKeluhan());
+                            adaKeluhanSaya = true;
+                        }
+                    }
+                    if (!adaKeluhanSaya) {
+                        System.out.println("Anda belum pernah mengajukan keluhan.");
+                    }
+                    break;
+
                 case "0":
+                    System.out.println("Berhasil logout dari akun Penghuni Kos.");
                     aktif = false;
                     break;
+
                 default:
-                    System.out.println("Pilihan tidak valid.");
+                    System.out.println("[!] Pilihan tidak valid.");
             }
         }
     }
