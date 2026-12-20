@@ -38,24 +38,33 @@ public class DataSeeder {
                 service.tambahUser(penghuni2);
                 service.tambahUser(penghuni3);
 
-                KamarReguler kamarA1 = new KamarReguler("A-01", 650000.0, false, 50000.0);
-                kamarA1.tambahFasilitas(new Fasilitas("FAS-01", "Kasur Single Bed", "Baik", 1));
-                kamarA1.tambahFasilitas(new Fasilitas("FAS-02", "Lemari Pakaian 2 Pintu", "Baik", 1));
-                kamarA1.tambahFasilitas(new Fasilitas("FAS-03", "Kipas Angin Dinding", "Baik", 1));
+                KamarReguler kamarA1 = new KamarReguler(
+                                "A-01",
+                                true);
+                kamarA1.tambahFasilitas(new Fasilitas("FAS-01", "Kasur Single Bed"));
+                kamarA1.tambahFasilitas(new Fasilitas("FAS-02", "Lemari Pakaian 2 Pintu"));
+                kamarA1.tambahFasilitas(new Fasilitas("FAS-03", "Kipas Angin Dinding"));
 
-                KamarReguler kamarA2 = new KamarReguler("A-02", 650000.0, false, 50000.0);
-                kamarA2.tambahFasilitas(new Fasilitas("FAS-04", "Kasur Single Bed", "Baik", 1));
-                kamarA2.tambahFasilitas(new Fasilitas("FAS-05", "Meja Belajar & Kursi", "Baik", 1));
+                KamarReguler kamarA2 = new KamarReguler(
+                                "A-02",
+                                false);
+                kamarA2.tambahFasilitas(new Fasilitas("FAS-04", "Kasur Single Bed"));
+                kamarA2.tambahFasilitas(new Fasilitas("FAS-05", "Meja Belajar & Kursi"));
+                kamarA2.tambahFasilitas(new Fasilitas("FAS-06", "Kipas Angin Dinding"));
 
-                KamarVIP kamarB1 = new KamarVIP("B-01", 1100000.0, false, 150000.0, 50000.0);
-                kamarB1.tambahFasilitas(new Fasilitas("FAS-06", "Springbed Queen Size", "Baru", 1));
-                kamarB1.tambahFasilitas(new Fasilitas("FAS-07", "AC 1/2 PK", "Baik", 1));
-                kamarB1.tambahFasilitas(new Fasilitas("FAS-08", "Water Heater Kamar Mandi Dalam", "Baik", 1));
+                KamarVIP kamarB1 = new KamarVIP(
+                                "B-01",
+                                2);
+                kamarB1.tambahFasilitas(new Fasilitas("FAS-06", "Springbed Queen Size"));
+                kamarB1.tambahFasilitas(new Fasilitas("FAS-07", "AC 1/2 PK"));
+                kamarB1.tambahFasilitas(new Fasilitas("FAS-08", "Water Heater Kamar Mandi Dalam"));
 
-                KamarVIP kamarB2 = new KamarVIP("B-02", 1100000.0, false, 150000.0, 50000.0);
-                kamarB2.tambahFasilitas(new Fasilitas("FAS-09", "Springbed King Size", "Baru", 1));
-                kamarB2.tambahFasilitas(new Fasilitas("FAS-10", "AC 1 PK", "Baik", 1));
-
+                KamarVIP kamarB2 = new KamarVIP(
+                                "B-02",
+                                2);
+                kamarB2.tambahFasilitas(new Fasilitas("FAS-09", "Springbed King Size"));
+                kamarB2.tambahFasilitas(new Fasilitas("FAS-10", "AC 1 PK"));
+                kamarB2.tambahFasilitas(new Fasilitas("FAS-11", "Water Heater Kamar Mandi Dalam"));
                 service.tambahKamar(kamarA1);
                 service.tambahKamar(kamarA2);
                 service.tambahKamar(kamarB1);

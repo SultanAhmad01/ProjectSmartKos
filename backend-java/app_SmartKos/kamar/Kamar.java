@@ -7,13 +7,15 @@ import app_SmartKos.kontrak.Fasilitas;
 public abstract class Kamar {
     // Attributs privés comme spécifié dans le tableau
     private String nomorKamar;
+    private int kapasitas;
     private double hargaDasar;
     private boolean statusTerisi;
     private ArrayList<String> daftarFasilitas;
 
     // Constructeur
-    public Kamar(String nomorKamar, double hargaDasar, boolean statusTerisi) {
+    public Kamar(String nomorKamar, int kapasitas, double hargaDasar, boolean statusTerisi) {
         this.nomorKamar = nomorKamar;
+        this.kapasitas = kapasitas;
         this.hargaDasar = hargaDasar;
         this.statusTerisi = statusTerisi;
         this.daftarFasilitas = new ArrayList<>(); // Initialisation de la liste
@@ -28,6 +30,14 @@ public abstract class Kamar {
     public abstract double hitungTotalHargaSewa();
 
     // --- Getters et Setters (lengkap) ---
+    public int getKapasitas() {
+        return kapasitas;
+    }
+
+    public void setKapasitas(Integer kapasitas) {
+        this.kapasitas = kapasitas;
+    }
+
     public String getNomorKamar() {
         return nomorKamar;
     }

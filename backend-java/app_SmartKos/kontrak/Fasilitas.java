@@ -21,6 +21,11 @@ public class Fasilitas {
         this.jumlah = jumlah;
     }
 
+    // Overloaded constructor for default values
+    public Fasilitas(String kodeFasilitas, String namaBarang) {
+        this(kodeFasilitas, namaBarang, "Baik", 1);
+    }
+
     // Menampilkan detail fasilitas
     public String getDetailFasilitas() {
         return "Kode Fasilitas : " + kodeFasilitas +
