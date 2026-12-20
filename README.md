@@ -195,6 +195,6 @@ Proyek ini dikembangkan sebagai **Tugas Akhir Mata Kuliah Pemrograman Berorienta
 
 1. **Sultan Ahmad Ghoiru Cokro**
 2. **Walid Mouhoudhoir**
-3. **Ahmad Fahri A.**
+3. **Ahmad Fahri Abdillah**
 4. **Fatkhur Rahman**
-5. **Marchelino A.**
+5. **Marchelino Agustanto**
