@@ -1,5 +1,6 @@
 package com.smartkos.entity;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
@@ -41,6 +42,7 @@ public abstract class User {
                 && username.equals(user) && password.equals(pass);
     }
 
+    @JsonProperty("idUser")
     public String getIDUser() {
         return idUser;
     }
