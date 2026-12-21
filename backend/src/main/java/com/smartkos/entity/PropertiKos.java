@@ -66,6 +66,7 @@ public class PropertiKos {
 
     public String getIdProperti() { return idProperti; }
     public void setIdProperti(String value) { idProperti = value; }
+    @JsonIgnore
     public PemilikKos getPemilik() { return pemilik; }
     public void setPemilik(PemilikKos value) { pemilik = value; }
     public String getNamaProperti() { return namaProperti; }
