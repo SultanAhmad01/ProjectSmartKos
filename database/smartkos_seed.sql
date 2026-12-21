@@ -3,7 +3,6 @@
 -- dengan spring.jpa.hibernate.ddl-auto=update agar tabel JPA terbentuk.
 -- Aman dijalankan ulang: INSERT IGNORE tidak menggandakan primary key.
 
-USE smartkos;
 SET FOREIGN_KEY_CHECKS = 0;
 
 INSERT IGNORE INTO users
