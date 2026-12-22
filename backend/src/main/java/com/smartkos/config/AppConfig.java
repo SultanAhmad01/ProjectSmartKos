@@ -23,7 +23,7 @@ public class AppConfig {
     @Bean
     public WebMvcConfigurer corsConfigurer() {
         String[] origins = Arrays.stream(allowedOrigins.split(","))
-                .map(String::trim)
+                .map(s -> s.trim())
                 .map(origin -> origin.replaceAll("/+$", ""))
                 .filter(origin -> !origin.isEmpty())
                 .toArray(String[]::new);
