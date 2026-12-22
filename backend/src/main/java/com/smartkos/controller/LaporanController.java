@@ -83,11 +83,11 @@ public class LaporanController {
         }
 
         double income = transactions.stream().filter(t -> inMonth(t.getTanggalBayar(), selected))
-                .mapToDouble(TransaksiPembayaran::getJumlahBayar).sum();
+                .mapToDouble(trx -> trx.getJumlahBayar()).sum();
         double expenseTotal = expenses.stream().filter(e -> YearMonth.from(e.getTanggal()).equals(selected))
-                .mapToDouble(Pengeluaran::getNominal).sum();
+                .mapToDouble(p -> p.getNominal()).sum();
         double outstanding = bills.stream().filter(b -> !b.isStatusLunas())
-                .mapToDouble(Tagihan::getTotalTagihan).sum();
+                .mapToDouble(t -> t.getTotalTagihan()).sum();
         long occupied = rooms.stream().filter(k -> k.isStatusTerisi()).count();
         long totalRooms = rooms.size();
 
@@ -95,7 +95,7 @@ public class LaporanController {
         for (int i = 5; i >= 0; i--) {
             YearMonth month = selected.minusMonths(i);
             double total = transactions.stream().filter(t -> inMonth(t.getTanggalBayar(), month))
-                    .mapToDouble(TransaksiPembayaran::getJumlahBayar).sum();
+                    .mapToDouble(trx -> trx.getJumlahBayar()).sum();
             trend.add(Map.of("bulan", month.getMonth().getDisplayName(java.time.format.TextStyle.SHORT, ID),
                     "periode", month.format(DateTimeFormatter.ofPattern("yyyy-MM")), "total", total));
         }
