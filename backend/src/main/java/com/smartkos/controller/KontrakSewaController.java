@@ -48,7 +48,7 @@ public class KontrakSewaController {
         return kosService.getListKontrak().stream()
                 .filter(k -> k.isAktif() && k.getPenghuni() != null
                         && nik.equals(k.getPenghuni().getNik()) && k.getKamar() != null)
-                .map(KontrakSewa::getKamar)
+                .map(k -> k.getKamar())
                 .distinct()
                 .toList();
     }
