@@ -123,7 +123,7 @@ public class PropertiController {
         data.put("status", property.getStatus());
         data.put("imageUrl", property.getImageUrl());
         data.put("jumlahKamar", rooms.size());
-        data.put("jumlahTerisi", rooms.stream().filter(Kamar::isStatusTerisi).count());
+        data.put("jumlahTerisi", rooms.stream().filter(k -> k.isStatusTerisi()).count());
         data.put("jumlahTersedia", rooms.stream().filter(room -> !room.isStatusTerisi()).count());
         data.put("daftarKamar", roomData);
         return data;
