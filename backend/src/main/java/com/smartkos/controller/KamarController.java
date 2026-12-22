@@ -61,11 +61,14 @@ public class KamarController {
     }
 
     private List<Kamar> filterKamar(List<Kamar> source, String tipe, String vipKapasitas) {
-        boolean hasCapacityFilter = vipKapasitas != null && !vipKapasitas.isBlank();
-        Set<String> tokens = hasCapacityFilter
-                ? Arrays.stream(vipKapasitas.split(",")).map(s -> s.trim())
-                        .filter(value -> !value.isEmpty()).collect(Collectors.toSet())
-                : Set.of();
+        Set<String> tokens = (vipKapasitas != null && !vipKapasitas.isBlank())
+            ? Arrays.stream(vipKapasitas.split(","))
+                    .map(s -> s.trim())
+                    .filter(value -> !value.isEmpty())
+                    .collect(Collectors.toSet())
+            : Set.of();
+
+        boolean hasCapacityFilter = !tokens.isEmpty();
 
         return source.stream().filter(kamar -> {
             if ("VIP".equalsIgnoreCase(tipe) && !(kamar instanceof KamarVIP)) return false;
