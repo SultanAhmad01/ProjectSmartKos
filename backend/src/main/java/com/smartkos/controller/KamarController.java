@@ -63,7 +63,7 @@ public class KamarController {
     private List<Kamar> filterKamar(List<Kamar> source, String tipe, String vipKapasitas) {
         boolean hasCapacityFilter = vipKapasitas != null && !vipKapasitas.isBlank();
         Set<String> tokens = hasCapacityFilter
-                ? Arrays.stream(vipKapasitas.split(",")).map(String::trim)
+                ? Arrays.stream(vipKapasitas.split(",")).map(s -> s.trim())
                         .filter(value -> !value.isEmpty()).collect(Collectors.toSet())
                 : Set.of();
 
