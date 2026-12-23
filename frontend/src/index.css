@@ -1,6 +1,31 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+/* ==================== Custom Local Fonts ==================== */
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-VariableFont_wght.ttf") format("truetype");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/Fraunces-VariableFont_SOFT,WONK,opsz,wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/Fraunces-Italic-VariableFont_SOFT,WONK,opsz,wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
 :root {
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   color: #17354F;
   background: #F8FAF9;
   font-synthesis: none;
@@ -24,7 +49,15 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--off); color: var(--ink); line-height: 1.55; }
+body { 
+  font-family: var(--font-sans);
+  margin: 0; 
+  min-width: 320px; 
+  min-height: 100vh; 
+  background: var(--off); 
+  color: var(--ink); 
+  line-height: 1.55; 
+}
 button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }
 button:disabled { opacity: .55; cursor: not-allowed; }
@@ -32,3 +65,27 @@ img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 #root { min-height: 100vh; }
 ::selection { background: #DDEBF0; color: var(--navy); }
+
+/* Fraunces to main display headings for an editorial */
+h1,
+h2,
+h3,
+.sk-card-title {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+  letter-spacing: -0.015em;
+}
+
+/* Keep form controls, buttons, and numeric tables crisp in Manrope */
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-sans);
+}
+
+.sk-price,
+.sk-table td,
+.sk-stat strong {
+  font-variant-numeric: tabular-nums;
+}
