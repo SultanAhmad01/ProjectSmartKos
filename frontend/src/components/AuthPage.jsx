@@ -62,7 +62,7 @@ export default function AuthPage({ mode = "login", navigate, onLoginSuccess, sho
           <span className="eyebrow">SMARTKOS / AKUN</span>
           <h1>{isSignup ? "Mulai kelola masa tinggalmu." : "Satu akun, ruang kerja sesuai peran."}</h1>
           <p>{isSignup ? "Daftar sebagai penghuni untuk mengajukan booking dan mengelola informasi hunian." : "Penghuni dapat mengelola masa tinggal. Pemilik dapat mengelola kos dan operasionalnya."}</p>
-          <img src="/images/lobi-kos-melati.png" alt="Area masuk Kos Melati Indah"/>
+          <img src="/images/lobi-kos-melati.webp" alt="Area masuk Kos Melati Indah"/>
           <div className="auth-visual-footer">
             <img
               src="/images/logos/smartkos-logo-dark.png"
