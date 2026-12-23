@@ -39,17 +39,19 @@ export default function AuthPage({ mode = "login", navigate, onLoginSuccess, sho
   return (
     <div className="auth-page">
       <header className="auth-header">
-        <button
-          type="button"
-          className="brand"
-          onClick={() => navigate("/")}
-          aria-label="SmartKos Beranda"
-        >
+        <button type="button" className="brand" onClick={() => navigate("/")}>
           <img
             src="/images/logos/smartkos-logo-light.png"
-            alt="SmartKos — Cari. Booking. Kelola."
-            className="brand-logo header-logo"
+            alt=""
+            aria-hidden="true"
+            className="brand-emblem header-emblem"
           />
+          <span className="brand-text">
+            <span className="brand-wordmark">
+              Smart<span className="brand-accent">Kos</span>
+            </span>
+            <small className="brand-tagline">Cari. Booking. Kelola.</small>
+          </span>
         </button>
         <button className="btn-outline" onClick={() => navigate("/")}>
           Kembali ke beranda
@@ -64,9 +66,15 @@ export default function AuthPage({ mode = "login", navigate, onLoginSuccess, sho
           <div className="auth-visual-footer">
             <img
               src="/images/logos/smartkos-logo-dark.png"
-              alt="SmartKos — Cari. Booking. Kelola."
-              className="brand-logo auth-footer-logo"
+              alt=""
+              aria-hidden="true"
+              className="brand-emblem auth-footer-emblem"
             />
+            <span className="brand-text">
+              <span className="brand-wordmark">
+                Smart<span className="brand-accent">Kos</span>
+              </span>
+            </span>
             <span>· Gresik</span>
           </div>
         </section>
