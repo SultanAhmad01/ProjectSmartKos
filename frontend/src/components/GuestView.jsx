@@ -112,7 +112,7 @@ export default function GuestView({ navigate, showNotice, health }) {
       <footer className="public-footer">
         <a className="brand brand-light" href="#home" aria-label="SmartKos Beranda">
           <img
-            src="/images/logos/smartkos-logo-dark.png"
+            src="/images/logos/smartkos-logo-dark.webp"
             alt="SmartKos — Cari. Booking. Kelola."
             className="brand-logo footer-logo"
           />
@@ -157,7 +157,7 @@ export function RoomDetailPage({ roomNumber, navigate }) {
       }}
       >
         <img
-          src="/images/logos/smartkos-logo-dark.png"
+          src="/images/logos/smartkos-logo-dark.webp"
           alt="SmartKos — Cari. Booking. Kelola."
           className="brand-logo footer-logo"
         />
