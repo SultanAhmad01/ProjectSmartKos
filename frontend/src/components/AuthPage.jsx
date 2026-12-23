@@ -46,7 +46,7 @@ export default function AuthPage({ mode = "login", navigate, onLoginSuccess, sho
           aria-label="SmartKos Beranda"
         >
           <img
-            src="/images/logos/smartkos-logo-light.png"
+            src="/images/logos/smartkos-logo-light.webp"
             alt="SmartKos — Cari. Booking. Kelola."
             className="brand-logo header-logo"
           />
@@ -63,7 +63,7 @@ export default function AuthPage({ mode = "login", navigate, onLoginSuccess, sho
           <img src="/images/lobi-kos-melati.webp" alt="Area masuk Kos Melati Indah"/>
           <div className="auth-visual-footer">
             <img
-              src="/images/logos/smartkos-logo-dark.png"
+              src="/images/logos/smartkos-logo-dark.webp"
               alt="SmartKos — Cari. Booking. Kelola."
               className="brand-logo auth-footer-logo"
             />
