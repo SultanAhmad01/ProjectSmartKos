@@ -69,8 +69,7 @@ a { color: inherit; text-decoration: none; }
 /* Fraunces to main display headings for an editorial */
 h1,
 h2,
-h3,
-.sk-card-title {
+h3 {
   font-family: var(--font-display);
   font-variation-settings: "SOFT" 50, "WONK" 0;
   letter-spacing: -0.015em;
@@ -82,10 +81,4 @@ input,
 select,
 textarea {
   font-family: var(--font-sans);
-}
-
-.sk-price,
-.sk-table td,
-.sk-stat strong {
-  font-variant-numeric: tabular-nums;
 }
