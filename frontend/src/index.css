@@ -66,19 +66,39 @@ a { color: inherit; text-decoration: none; }
 #root { min-height: 100vh; }
 ::selection { background: #DDEBF0; color: var(--navy); }
 
-/* Fraunces to main display headings for an editorial */
+/* Fraunces for titles and bold words */
 h1,
 h2,
-h3 {
+h3,
+strong,
+b {
   font-family: var(--font-display);
   font-variation-settings: "SOFT" 50, "WONK" 0;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
-/* Keep form controls, buttons, and numeric tables crisp in Manrope */
+/* Manrope for normal text, paragraphs, labels, controls, and non-title UI */
+body,
+p,
+small,
+label,
+li,
 button,
 input,
 select,
-textarea {
+textarea,
+th,
+td {
   font-family: var(--font-sans);
+}
+
+/* Keep crisp alignment on numeric figures and tables */
+.metric-card strong,
+.room-meta strong,
+.bill-amount,
+.detail-price,
+.data-table td,
+.sk-invoice-table .amount,
+.sk-invoice-totals strong {
+  font-variant-numeric: tabular-nums;
 }
