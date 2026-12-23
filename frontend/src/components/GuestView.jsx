@@ -110,12 +110,18 @@ export default function GuestView({ navigate, showNotice, health }) {
         </section>
       </main>
       <footer className="public-footer">
-        <a className="brand brand-light" href="#home" aria-label="SmartKos Beranda">
+        <a className="brand brand-light" href="#home">
           <img
             src="/images/logos/smartkos-logo-dark.png"
-            alt="SmartKos — Cari. Booking. Kelola."
-            className="brand-logo footer-logo"
+            alt=""
+            aria-hidden="true"
+            className="brand-emblem footer-emblem"
           />
+          <span className="brand-text">
+            <span className="brand-wordmark">
+              Smart<span className="brand-accent">Kos</span>
+            </span>
+          </span>
         </a>
         <span>© 2026 SmartKos · Platform pengelolaan kos</span>
         <div>
@@ -146,26 +152,23 @@ export function RoomDetailPage({ roomNumber, navigate }) {
     <section className="detail-description"><span className="eyebrow">TENTANG KAMAR</span><h2>Kamar {room.nomorKamar} · {vip ? "VIP" : "Reguler"}</h2><p>Kamar di Kos Melati Indah, Gresik. Informasi harga dan fasilitas ditampilkan berdasarkan data inventaris SmartKos.</p><div className="facility-tags">{(room.daftarFasilitas || []).map((item) => <span key={item.kodeFasilitas}>{item.namaBarang}</span>)}</div></section>
   </main>
   <footer className="public-footer">
-    <a
-      className="brand brand-light"
-      href="/"
-      aria-label="SmartKos Beranda"
-      onClick={(event) => {
-      event.preventDefault();
-      navigate("/");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      }}
-      >
-        <img
-          src="/images/logos/smartkos-logo-dark.png"
-          alt="SmartKos — Cari. Booking. Kelola."
-          className="brand-logo footer-logo"
-        />
-      </a>
-      <span>© 2026 SmartKos · Kos Melati Indah</span>
-      <div>
-        <button onClick={() => navigate("/login")}>Masuk</button>
-      </div>
+    <a className="brand brand-light" href="#home">
+      <img
+        src="/images/logos/smartkos-logo-dark.png"
+        alt=""
+        aria-hidden="true"
+        className="brand-emblem footer-emblem"
+      />
+      <span className="brand-text">
+        <span className="brand-wordmark">
+          Smart<span className="brand-accent">Kos</span>
+        </span>
+      </span>
+    </a>
+    <span>© 2026 SmartKos · Kos Melati Indah</span>
+    <div>
+      <button onClick={() => navigate("/login")}>Masuk</button>
+    </div>
   </footer>
   </div>;
 }
