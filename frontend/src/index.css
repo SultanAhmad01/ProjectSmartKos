@@ -102,7 +102,6 @@ textarea,
 th,
 td {
   font-family: var(--font-mono);
-  letter-spacing: -0.015em;
 }
 
 /* Keep crisp alignment on numeric figures and tables */
