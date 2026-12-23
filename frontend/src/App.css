@@ -532,35 +532,91 @@
 
 
 
-/* ==================== Brand Logo & Typography Upgrade ==================== */
+/* ==================== Brand Emblem, Real-Font Wordmark & Typography ==================== */
 .brand,
 .dashboard-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   cursor: pointer;
   text-decoration: none;
+  text-align: left;
 }
 
-.brand-logo {
+.brand-emblem {
   display: block;
+  flex: 0 0 auto;
   width: auto;
-  max-width: 100%;
   object-fit: contain;
 }
 
-.header-logo {
+.header-emblem {
+  height: 38px;
+}
+
+.sidebar-emblem {
   height: 40px;
 }
 
-.sidebar-logo {
-  height: 42px;
-  max-width: 192px;
-}
-
-.footer-logo {
-  height: 36px;
-}
-
-.auth-footer-logo {
+.footer-emblem {
   height: 30px;
+}
+
+.auth-footer-emblem {
+  height: 26px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Wordmark uses Fraunces by default (swap to var(--font-sans) if you prefer Manrope) */
+.brand-wordmark {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--navy);
+}
+
+.brand-accent {
+  color: #EE6C4D;
+}
+
+.brand-tagline {
+  margin-top: 2px;
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  color: var(--blue);
+}
+
+/* Dark-background overrides (Sidebar, Public Footer, Auth Card Footer) */
+.dashboard-brand .brand-wordmark,
+.brand-light .brand-wordmark,
+.auth-visual-footer .brand-wordmark {
+  color: #FFFFFF;
+}
+
+.dashboard-brand .brand-tagline,
+.brand-light .brand-tagline,
+.auth-visual-footer .brand-tagline {
+  color: #D4E1E7;
+}
+
+.brand-light .brand-wordmark {
+  font-size: 18px;
+}
+
+.auth-visual-footer .brand-wordmark {
+  font-size: 15px;
 }
 
 /* Loosen App.css's ultra-tight tracking so Fraunces titles & bold words breathe cleanly */
@@ -587,29 +643,24 @@
   letter-spacing: -0.025em;
 }
 
-/* Editorial italic emphasis on hero headline */
 .hero-copy h1 em {
   font-style: italic;
 }
 
-/* Optional: uncomment if you prefer small UI bold labels in Manrope instead of Fraunces */
-/*
-.sidebar-user strong,
-.dashboard-topbar strong,
-.data-table td strong {
-  font-family: var(--font-sans);
-  letter-spacing: normal;
-}
-*/
-
 @media (max-width: 600px) {
-  .header-logo {
+  .header-emblem {
+    height: 32px;
+  }
+  .sidebar-emblem {
     height: 34px;
   }
-  .sidebar-logo {
-    height: 38px;
+  .footer-emblem {
+    height: 26px;
   }
-  .footer-logo {
-    height: 32px;
+  .brand-wordmark {
+    font-size: 18px;
+  }
+  .brand-tagline {
+    font-size: 8.5px;
   }
 }
