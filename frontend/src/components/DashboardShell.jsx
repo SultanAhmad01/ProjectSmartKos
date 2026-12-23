@@ -14,7 +14,7 @@ export default function DashboardShell({ role, user, items, active, onNavigate, 
           aria-label="SmartKos Beranda"
         >
           <img
-            src="/images/logos/smartkos-logo-dark.webp"
+            src="public/images/logos/smartkos-logo-dark.webp"
             alt="SmartKos — Cari. Booking. Kelola."
             className="brand-logo sidebar-logo"
           />
