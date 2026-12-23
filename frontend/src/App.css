@@ -528,3 +528,88 @@
 .amount-negative { color: var(--red); font-weight: 700; white-space: nowrap; }
 .amount-positive { color: var(--green); font-weight: 700; white-space: nowrap; }
 .complaint-photo-preview { max-width: 100%; }
+
+
+
+
+/* ==================== Brand Logo & Typography Upgrade ==================== */
+.brand,
+.dashboard-brand {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.brand-logo {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.header-logo {
+  height: 40px;
+}
+
+.sidebar-logo {
+  height: 42px;
+  max-width: 192px;
+}
+
+.footer-logo {
+  height: 36px;
+}
+
+.auth-footer-logo {
+  height: 30px;
+}
+
+/* Fraunces Display Headings (gentle tracking so soft serifs breathe cleanly) */
+.hero-copy h1,
+.section-heading h2,
+.about-intro h2,
+.owner-cta-section h2,
+.contact-section h2,
+.auth-visual h1,
+.auth-form-panel h2,
+.page-heading h1,
+.panel-title h2,
+.tenant-home-banner h2,
+.owner-highlight h2,
+.property-detail-banner h2,
+.modal-card h2,
+.detail-booking-card h1,
+.detail-description h2,
+.sk-invoice-brand-copy h1,
+.sk-invoice-title-row h2 {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+  letter-spacing: -0.025em;
+}
+
+/* Optional editorial italic accent on the hero headline */
+.hero-copy h1 em {
+  font-style: italic;
+}
+
+/* Tabular numbers for aligned Rupiah figures & metrics */
+.metric-card strong,
+.room-meta strong,
+.bill-amount,
+.detail-price,
+.data-table td,
+.sk-invoice-table .amount,
+.sk-invoice-totals strong {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 600px) {
+  .header-logo {
+    height: 34px;
+  }
+  .sidebar-logo {
+    height: 38px;
+  }
+  .footer-logo {
+    height: 32px;
+  }
+}
