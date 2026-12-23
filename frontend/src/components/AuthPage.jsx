@@ -38,14 +38,37 @@ export default function AuthPage({ mode = "login", navigate, onLoginSuccess, sho
 
   return (
     <div className="auth-page">
-      <header className="auth-header"><button className="brand" onClick={() => navigate("/")}><span className="brand-mark"><Icon name="house"/></span>SmartKos</button><button className="btn-outline" onClick={() => navigate("/")}>Kembali ke beranda</button></header>
+      <header className="auth-header">
+        <button
+          type="button"
+          className="brand"
+          onClick={() => navigate("/")}
+          aria-label="SmartKos Beranda"
+        >
+          <img
+            src="/images/logos/smartkos-logo-light.png"
+            alt="SmartKos — Cari. Booking. Kelola."
+            className="brand-logo header-logo"
+          />
+        </button>
+        <button className="btn-outline" onClick={() => navigate("/")}>
+          Kembali ke beranda
+        </button>
+      </header>
       <main className="auth-layout">
         <section className="auth-visual">
           <span className="eyebrow">SMARTKOS / AKUN</span>
           <h1>{isSignup ? "Mulai kelola masa tinggalmu." : "Satu akun, ruang kerja sesuai peran."}</h1>
           <p>{isSignup ? "Daftar sebagai penghuni untuk mengajukan booking dan mengelola informasi hunian." : "Penghuni dapat mengelola masa tinggal. Pemilik dapat mengelola kos dan operasionalnya."}</p>
           <img src="/images/lobi-kos-melati.webp" alt="Area masuk Kos Melati Indah"/>
-          <div className="auth-visual-footer"><span className="brand-mark"><Icon name="house"/></span><span>SmartKos · Gresik</span></div>
+          <div className="auth-visual-footer">
+            <img
+              src="/images/logos/smartkos-logo-dark.png"
+              alt="SmartKos — Cari. Booking. Kelola."
+              className="brand-logo auth-footer-logo"
+            />
+            <span>· Gresik</span>
+          </div>
         </section>
         <section className="auth-form-panel">
           <span className="eyebrow">{isSignup ? "REGISTRASI PENGHUNI" : "AKSES AKUN"}</span>
