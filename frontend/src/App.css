@@ -133,7 +133,7 @@
 .auth-visual .eyebrow { color: #C6DCE5; }
 .auth-visual h1 { max-width: 390px; margin: 19px 0 12px; font-size: 36px; letter-spacing: -.055em; line-height: 1.1; }
 .auth-visual p { max-width: 390px; color: #D0DCE3; font-size: 12px; line-height: 1.8; }
-.auth-visual img { width: 100%; height: 190px; object-fit: cover; border-radius: 10px; margin-top: 20px; }
+.auth-visual > img { width: 100%; height: 190px; object-fit: cover; border-radius: 10px; margin-top: 20px; }
 .auth-visual-footer { margin-top: auto; padding-top: 20px; display: flex; align-items: center; gap: 10px; color: #D5E4EB; font-size: 10px; }
 .auth-visual-footer .brand-mark { background: #315B78; }
 .auth-form-panel { padding: 36px 38px; border-radius: 15px; background: #fff; border: 1px solid #E2EAEC; }
@@ -562,8 +562,13 @@
   height: 30px;
 }
 
-.auth-footer-emblem {
+.auth-footer-emblem,
+.auth-visual .auth-footer-emblem {
+  width: auto;
   height: 26px;
+  margin-top: 0;
+  border-radius: 0;
+  object-fit: contain;
 }
 
 .brand-text {
