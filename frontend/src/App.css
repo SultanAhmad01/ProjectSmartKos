@@ -563,7 +563,7 @@
   height: 30px;
 }
 
-/* Fraunces Display Headings (gentle tracking so soft serifs breathe cleanly) */
+/* Loosen App.css's ultra-tight tracking so Fraunces titles & bold words breathe cleanly */
 .hero-copy h1,
 .section-heading h2,
 .about-intro h2,
@@ -580,27 +580,27 @@
 .detail-booking-card h1,
 .detail-description h2,
 .sk-invoice-brand-copy h1,
-.sk-invoice-title-row h2 {
-  font-family: var(--font-display);
-  font-variation-settings: "SOFT" 50, "WONK" 0;
+.sk-invoice-title-row h2,
+.metric-card strong,
+.bill-amount,
+.detail-price {
   letter-spacing: -0.025em;
 }
 
-/* Optional editorial italic accent on the hero headline */
+/* Editorial italic emphasis on hero headline */
 .hero-copy h1 em {
   font-style: italic;
 }
 
-/* Tabular numbers for aligned Rupiah figures & metrics */
-.metric-card strong,
-.room-meta strong,
-.bill-amount,
-.detail-price,
-.data-table td,
-.sk-invoice-table .amount,
-.sk-invoice-totals strong {
-  font-variant-numeric: tabular-nums;
+/* Optional: uncomment if you prefer small UI bold labels in Manrope instead of Fraunces */
+/*
+.sidebar-user strong,
+.dashboard-topbar strong,
+.data-table td strong {
+  font-family: var(--font-sans);
+  letter-spacing: normal;
 }
+*/
 
 @media (max-width: 600px) {
   .header-logo {
@@ -612,4 +612,5 @@
   .footer-logo {
     height: 32px;
   }
+}
 }
