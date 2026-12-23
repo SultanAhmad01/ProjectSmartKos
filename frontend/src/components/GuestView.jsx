@@ -146,19 +146,26 @@ export function RoomDetailPage({ roomNumber, navigate }) {
     <section className="detail-description"><span className="eyebrow">TENTANG KAMAR</span><h2>Kamar {room.nomorKamar} · {vip ? "VIP" : "Reguler"}</h2><p>Kamar di Kos Melati Indah, Gresik. Informasi harga dan fasilitas ditampilkan berdasarkan data inventaris SmartKos.</p><div className="facility-tags">{(room.daftarFasilitas || []).map((item) => <span key={item.kodeFasilitas}>{item.namaBarang}</span>)}</div></section>
   </main>
   <footer className="public-footer">
-    <a className="brand brand-light" href="#home" aria-label="SmartKos Beranda">
-      <img
-        src="/images/logos/smartkos-logo-dark.png"
-        alt="SmartKos — Cari. Booking. Kelola."
-        className="brand-logo footer-logo"
-      />
-    </a>
-    <span>© 2026 SmartKos · Platform pengelolaan kos</span>
-    <div>
-      <button onClick={() => document.getElementById("kos")?.scrollIntoView({ behavior: "smooth" })}>
-        Cari kamar
-      </button>
-      <button onClick={() => navigate("/login")}>Masuk</button>
-    </div>
-  </footer></div>;
+    <a
+      className="brand brand-light"
+      href="/"
+      aria-label="SmartKos Beranda"
+      onClick={(event) => {
+      event.preventDefault();
+      navigate("/");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      }}
+      >
+        <img
+          src="/images/logos/smartkos-logo-dark.png"
+          alt="SmartKos — Cari. Booking. Kelola."
+          className="brand-logo footer-logo"
+        />
+      </a>
+      <span>© 2026 SmartKos · Kos Melati Indah</span>
+      <div>
+        <button onClick={() => navigate("/login")}>Masuk</button>
+      </div>
+  </footer>
+  </div>;
 }
