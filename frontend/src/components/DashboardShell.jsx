@@ -15,9 +15,16 @@ export default function DashboardShell({ role, user, items, active, onNavigate, 
         >
           <img
             src="/images/logos/smartkos-logo-dark.png"
-            alt="SmartKos — Cari. Booking. Kelola."
-            className="brand-logo sidebar-logo"
+            alt=""
+            aria-hidden="true"
+            className="brand-emblem sidebar-emblem"
           />
+          <span className="brand-text">
+            <span className="brand-wordmark">
+              Smart<span className="brand-accent">Kos</span>
+            </span>
+            <small className="brand-tagline">Cari. Booking. Kelola.</small>
+          </span>
         </button>
 
         <div className="role-label">
