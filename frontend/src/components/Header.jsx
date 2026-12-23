@@ -14,7 +14,6 @@ export default function Header({ health, navigate }) {
       <a
         className="brand"
         href="/"
-        aria-label="SmartKos Beranda"
         onClick={(event) => {
           event.preventDefault();
           navigate("/");
@@ -23,9 +22,16 @@ export default function Header({ health, navigate }) {
       >
         <img
           src="/images/logos/smartkos-logo-light.png"
-          alt="SmartKos — Cari. Booking. Kelola."
-          className="brand-logo header-logo"
+          alt=""
+          aria-hidden="true"
+          className="brand-emblem header-emblem"
         />
+        <span className="brand-text">
+          <span className="brand-wordmark">
+            Smart<span className="brand-accent">Kos</span>
+          </span>
+          <small className="brand-tagline">Cari. Booking. Kelola.</small>
+        </span>
       </a>
       <button
         className="mobile-menu-toggle"
