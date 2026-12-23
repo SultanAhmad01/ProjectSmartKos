@@ -109,7 +109,22 @@ export default function GuestView({ navigate, showNotice, health }) {
           </div>
         </section>
       </main>
-      <footer className="public-footer"><a className="brand brand-light" href="#home"><span className="brand-mark"><Icon name="house" size={18}/></span>SmartKos</a><span>© 2026 SmartKos · Platform pengelolaan kos</span><div><button onClick={() => document.getElementById("kos")?.scrollIntoView({ behavior: "smooth" })}>Cari kamar</button><button onClick={() => navigate("/login")}>Masuk</button></div></footer>
+      <footer className="public-footer">
+        <a className="brand brand-light" href="#home" aria-label="SmartKos Beranda">
+          <img
+            src="/images/logos/smartkos-logo-dark.png"
+            alt="SmartKos — Cari. Booking. Kelola."
+            className="brand-logo footer-logo"
+          />
+        </a>
+        <span>© 2026 SmartKos · Platform pengelolaan kos</span>
+        <div>
+          <button onClick={() => document.getElementById("kos")?.scrollIntoView({ behavior: "smooth" })}>
+            Cari kamar
+          </button>
+          <button onClick={() => navigate("/login")}>Masuk</button>
+        </div>
+      </footer>
     </div>
   );
 }
@@ -129,5 +144,21 @@ export function RoomDetailPage({ roomNumber, navigate }) {
     <div className="detail-layout"><div className="detail-gallery"><img className="detail-main-image" src={vip ? "/images/kamar-vip.webp" : "/images/kamar-reguler.webp"} alt={`Kamar ${room.nomorKamar}`}/><div className="detail-thumbs"><img src={vip ? "/images/kamar-vip-detail.webp" : "/images/kamar-reguler-detail.webp"} alt="Detail interior kamar"/><img src="/images/lobi-kos-melati.webp" alt="Area kos"/></div></div>
     <aside className="detail-booking-card"><span className={`room-type-tag ${vip ? "vip" : "regular"}`}>{vip ? "VIP" : "REGULER"} / {room.nomorKamar}</span><h1>{room.namaProperti || "Kos Melati Indah"}</h1><p className="room-location"><Icon name="pin" size={15}/>{room.alamatProperti || "Gresik, Jawa Timur"}</p><span className={`status-pill ${room.statusTerisi ? "status-pending" : "status-good"}`}>{room.statusTerisi ? "Sedang terisi" : "Tersedia untuk booking"}</span><strong className="detail-price">{formatRupiah(room.totalHargaSewa)}<small> / bulan</small></strong><p className="muted">Kapasitas {room.kapasitas} orang · Fasilitas mengikuti inventaris kamar.</p><button className="btn-primary btn-block" disabled={room.statusTerisi} onClick={() => navigate(`/login?room=${encodeURIComponent(room.nomorKamar)}`)}>{room.statusTerisi ? "Kamar belum tersedia" : "Ajukan booking"}<Icon name="arrow" size={16}/></button><small className="helper-text">Booking ditinjau pemilik terlebih dahulu. Belum ada pembayaran sebelum pengajuan disetujui.</small></aside></div>
     <section className="detail-description"><span className="eyebrow">TENTANG KAMAR</span><h2>Kamar {room.nomorKamar} · {vip ? "VIP" : "Reguler"}</h2><p>Kamar di Kos Melati Indah, Gresik. Informasi harga dan fasilitas ditampilkan berdasarkan data inventaris SmartKos.</p><div className="facility-tags">{(room.daftarFasilitas || []).map((item) => <span key={item.kodeFasilitas}>{item.namaBarang}</span>)}</div></section>
-  </main><footer className="public-footer"><span>© 2026 SmartKos · Kos Melati Indah</span><button onClick={() => navigate("/login")}>Masuk</button></footer></div>;
+  </main>
+  <footer className="public-footer">
+    <a className="brand brand-light" href="#home" aria-label="SmartKos Beranda">
+      <img
+        src="/images/logos/smartkos-logo-dark.png"
+        alt="SmartKos — Cari. Booking. Kelola."
+        className="brand-logo footer-logo"
+      />
+    </a>
+    <span>© 2026 SmartKos · Platform pengelolaan kos</span>
+    <div>
+      <button onClick={() => document.getElementById("kos")?.scrollIntoView({ behavior: "smooth" })}>
+        Cari kamar
+      </button>
+      <button onClick={() => navigate("/login")}>Masuk</button>
+    </div>
+  </footer></div>;
 }
