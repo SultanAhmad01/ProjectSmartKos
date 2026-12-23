@@ -574,13 +574,12 @@
   -webkit-user-select: text;
 }
 
-/* Wordmark uses Fraunces by default (swap to var(--font-sans) if you prefer Manrope) */
+/* Wordmark in Geist (clean geometric sans) */
 .brand-wordmark {
   font-family: var(--font-display);
-  font-variation-settings: "SOFT" 50, "WONK" 0;
   font-size: 21px;
   font-weight: 800;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.035em;
   color: var(--navy);
 }
 
@@ -588,13 +587,14 @@
   color: #EE6C4D;
 }
 
+/* Tagline in Geist Mono */
 .brand-tagline {
   margin-top: 2px;
-  font-family: var(--font-sans);
-  font-size: 9.5px;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
   font-style: italic;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.01em;
   color: var(--blue);
 }
 
@@ -619,7 +619,7 @@
   font-size: 15px;
 }
 
-/* Loosen App.css's ultra-tight tracking so Fraunces titles & bold words breathe cleanly */
+/* Clean modern tracking for Geist headings & key figures */
 .hero-copy h1,
 .section-heading h2,
 .about-intro h2,
@@ -640,7 +640,7 @@
 .metric-card strong,
 .bill-amount,
 .detail-price {
-  letter-spacing: -0.025em;
+  letter-spacing: -0.035em;
 }
 
 .hero-copy h1 em {
@@ -661,6 +661,6 @@
     font-size: 18px;
   }
   .brand-tagline {
-    font-size: 8.5px;
+    font-size: 8px;
   }
 }
